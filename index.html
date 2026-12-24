@@ -39,7 +39,7 @@ nav{display:flex;gap:8px;margin-bottom:12px}nav button{flex:1}
 #hint button{margin:0 3px 6px}#pause{position:fixed;top:16px;left:50%;transform:translateX(-50%);min-height:46px;min-width:46px;font-size:18px}
 @media(max-width:620px){#pause{top:auto;bottom:142px}#box{padding:13px}.lv{grid-template-columns:repeat(2,minmax(0,1fr))}.lv svg{height:58px}.cars{grid-template-columns:repeat(3,minmax(0,1fr))}.o span{flex-basis:100%}#box .o button{padding:4px 9px}#box #act button{font-size:15px;padding:4px}}
 canvas#c{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#hint{max-width:min(92vw,520px)}
-body.touch.race:not(.dug) .p{display:none}body.touch:not(.race) .p{display:none}
+body.touch.race:not(.dug):not(.dzo) .p{display:none}body.touch:not(.race) .p{display:none}
 .touch #reset{width:auto;height:46px;padding:0 16px;font-size:15px;left:50%;right:auto;bottom:34px;transform:translateX(-50%);background:#ffcd28}body.touch.race #reset{display:none}body.touch.race.lost #reset{display:block}body.touch.race.dug.lost #reset{bottom:196px}
 .touch.race #t{display:none}.touch.race .k{padding:5px 9px;border-width:2px;transform:none;box-shadow:none;background:#fbfaf6d9}
 .touch.race #m{left:8px;top:8px;bottom:auto;padding:3px}.touch.race #m canvas{width:92px;height:68px;display:block}
@@ -48,6 +48,10 @@ body.touch.race:not(.dug) .p{display:none}body.touch:not(.race) .p{display:none}
 .touch.race #pause{left:112px;top:8px;bottom:auto;transform:none;min-width:44px;min-height:44px;background:#fbfaf6d9}
 .touch.race.dug .p{background:#fbfaf69c;height:64px;bottom:34px}.touch.race.dug .p[data-k=n]{bottom:106px;height:44px}
 .touch.race footer{background:none;border:0;padding:3px 8px;font-size:11px;justify-content:flex-end;pointer-events:none}.touch.race footer a{pointer-events:auto;background:#fbfaf6b0;padding:0 4px;border-radius:4px}.touch.race #help{display:none}.touch.race #msg{font-size:30px;-webkit-text-stroke-width:6px;top:27%;padding:0 12px}
+body.touch.race.dzo .p[data-k=l],body.touch.race.dzo .p[data-k=r]{display:none}.p.on{background:#9fd6e8!important}
+.touch.race.dzo .p[data-k]{left:16px!important;right:auto!important;width:92px;background:#fbfaf6b8}.touch.race.dzo .p[data-k=d]{bottom:30px;height:76px;font-size:16px}.touch.race.dzo .p[data-k=u]{bottom:116px;height:92px;font-size:22px}.touch.race.dzo .p[data-k=n]{bottom:218px!important;height:46px!important;font-size:16px}
+body.touch.race.dzo.lost #reset{bottom:280px}
+@media(max-height:480px){.touch.race.dzo .p[data-k=d]{bottom:22px;height:66px}.touch.race.dzo .p[data-k=u]{bottom:96px;height:80px}.touch.race.dzo .p[data-k=n]{bottom:184px!important;height:44px!important}body.touch.race.dzo.lost #reset{bottom:34px}}
 @media(max-height:480px){#hint{bottom:12%}.touch.race #msg{top:20%}}
 footer{position:fixed;left:0;right:0;bottom:0;padding:5px 16px;background:var(--paper);border-top:2px solid var(--ink);font-size:13px;display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:space-between}
 a{color:inherit}
@@ -62,7 +66,7 @@ a{color:inherit}
 <div id="menu" role="dialog" aria-modal="true" aria-labelledby="mt" hidden><div id="box"></div></div>
 <div id="msg" role="status"></div>
 <div class="k" id="hint"><button id="go">Vozi</button><button data-v="lvl">Leveli</button><button data-v="gar">Garaža</button><button data-v="opt">Opcije</button><br><span id="tip">ili pritisni strelicu</span></div>
-<button class="p" data-k="l" style="left:14px" aria-label="Lijevo">&#9664;</button><button class="p" data-k="r" style="left:94px" aria-label="Desno">&#9654;</button><button class="p" data-k="d" style="right:94px">STOP</button><button class="p" data-k="u" style="right:14px">GAS</button><button class="p" data-k="n" style="right:14px;bottom:142px;height:48px">Nitro</button><button class="p" id="reset">Vrati na stazu</button>
+<button class="p" data-k="l" style="left:14px" aria-label="Lijevo">&#9664;</button><button class="p" data-k="r" style="left:94px" aria-label="Desno">&#9654;</button><button class="p" data-k="d" style="right:94px;font-size:15px">Kočnica</button><button class="p" data-k="u" style="right:14px">GAS</button><button class="p" data-k="n" style="right:14px;bottom:142px;height:48px">Nitro</button><button class="p" id="reset">Vrati na stazu</button>
 <footer><span id="help">Demo: auto vozi sam dok ne kreneš.</span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></footer>
 <script src="mapa.js"></script>
 <script src="mapa-gornja.js"></script>

@@ -19,7 +19,7 @@ Trkačka igra u pregledniku na stvarnim ulicama Tuzle i Gornje Tuzle, u nacrtano
 | P | pauza |
 | Z | zoom |
 
-Na telefonu drži prst na ekranu i povuci kud želiš da auto ide. Povuci nazad za kočnicu, a drugi prst je nitro. Druge komande su u Opcijama.
+Na telefonu su lijevo nitro, gas i kočnica, a desno džojstik za skretanje. Druge komande, pogled pod 45° ili odozgo i kamera koja prati auto su u Opcijama.
 
 ## Pokretanje lokalno
 
