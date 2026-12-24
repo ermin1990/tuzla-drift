@@ -1,9 +1,10 @@
+name: igra
 services:
-  tuzla-drift:
+  igra:
     build: .
-    container_name: tuzla-drift
+    container_name: igra
     restart: unless-stopped
-    ports: ["127.0.0.1:${TUZLA_PORT:-8090}:8090"]
+    ports: ["127.0.0.1:${IGRA_PORT:-8090}:8090"]
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
