@@ -28,7 +28,7 @@ const ime=v=>String(v??'').replace(/[\p{C}<>&"]/gu,'').replace(/\s+/g,' ').trim(
 const greska=(ws,m)=>ws.send(JSON.stringify({t:'greska',m}));
 
 function dodaj(s,ws,m){let id=1;while([...s.ig.values()].some(p=>p.id===id))id++;const uz=new Set([...s.ig.values()].map(p=>p.c));let c=/^#[0-9a-f]{6}$/i.test(m.c)?m.c:BOJE[0];if(uz.has(c))c=BOJE.find(x=>!uz.has(x))||c;
-  const p={id,kljuc:crypto.randomBytes(12).toString('hex'),ime:ime(m.ime),c,sh:br(m.sh|0,0,4),bod:0,ws,d:null,td:0,poslan:0,fx:-1e9};s.ig.set(id,p);s.dom??=id;ws.p=p;ws.s=s;salji(p,{t:'ti',id,kljuc:p.kljuc,kod:s.kod});stanje(s)}
+  const p={id,kljuc:crypto.randomBytes(12).toString('hex'),ime:ime(m.ime),c,sh:br(m.sh|0,0,5),bod:0,ws,d:null,td:0,poslan:0,fx:-1e9};s.ig.set(id,p);s.dom??=id;ws.p=p;ws.s=s;salji(p,{t:'ti',id,kljuc:p.kljuc,kod:s.kod});stanje(s)}
 function izbaci(s,p){clearTimeout(p.gasi);s.ig.delete(p.id);if(p.ws){p.ws.p=p.ws.s=null;p.ws=null}
   if(!s.ig.size){ugasi(s);return}if(s.dom===p.id)s.dom=([...s.ig.values()].find(q=>q.ws)||[...s.ig.values()][0]).id;svima(s,{t:'otisao',id:p.id,ime:p.ime});provjeri(s);stanje(s)}
 function ugasi(s){if(s.trka){clearInterval(s.trka.puls);clearTimeout(s.trka.rok)}sobe.delete(s.kod)}
