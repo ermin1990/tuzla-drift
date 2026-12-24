@@ -22,7 +22,7 @@ Trkačka igra u pregledniku na stvarnim ulicama Tuzle i Gornje Tuzle, u nacrtano
 | P | pauza |
 | Z | zoom |
 
-Na telefonu su lijevo nitro, gas i kočnica, a desno džojstik za skretanje. Druge komande, pogled pod 45° ili odozgo i kamera koja prati auto su u Opcijama.
+Na telefonu su lijevo nitro, gas i kočnica, a desno džojstik za skretanje. Kamera prati auto pod 45°, a drugi pogledi i komande su u Opcijama.
 
 ## Pokretanje lokalno
 

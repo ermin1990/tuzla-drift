@@ -17,7 +17,7 @@ const light=(nx,ny)=>.9-.16*(nx*.62+ny*.78);
 /* ---------- opcije ---------- */
 const OPT=[['kom','Komande',[['dzo','Gas i džojstik'],['prst','Jedan prst'],['pola','Lijevo/desno'],['dug','Dugmad']]],['view','Pogled',[['kos','Pod 45°'],['gore','Odozgo']]],['zoom','Zoom',[['d','Daleko'],['n','Normalno'],['b','Blizu'],['v','Vrlo blizu']]],['cam','Kamera',[['sj','Sjever gore'],['rot','Prati auto']]],['drive','Vožnja',[['fino','Fina'],['drift','Drift']]],['diff','Protivnici',[['l','Lagani'],['s','Srednji'],['t','Teški']]],['laps','Krugovi',[[0,'Po levelu'],[1,'1'],[2,'2'],[3,'3'],[5,'5']]],['traf','Saobraćaj',[[1,'Da'],[0,'Ne']]],['duh','Duh vozilo',[[1,'Da'],[0,'Ne']]],['sky','Vrijeme',[['auto','Po levelu'],['dan','Dan'],['noc','Noć'],['kisa','Kiša']]],['snd','Zvuk',[[1,'Da'],[0,'Ne']]]];
 const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}},store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const opt={kom:'dzo',view:'kos',zoom:'n',cam:'sj',drive:'fino',diff:'s',laps:0,traf:1,duh:1,sky:'auto',snd:1};{const o=load('td-opt2')||(({drive,diff,traf,snd})=>({drive,diff,traf,snd}))(load('td-opt')||{});for(const[k,,v]of OPT)if(v.some(x=>x[0]===o[k]))opt[k]=o[k]}
+const opt={kom:'dzo',view:'kos',zoom:'n',cam:'rot',drive:'fino',diff:'s',laps:0,traf:1,duh:1,sky:'auto',snd:1};{const o=load('td-opt2')||(({drive,diff,traf,snd})=>({drive,diff,traf,snd}))(load('td-opt')||{});for(const[k,,v]of OPT)if(v.some(x=>x[0]===o[k]))opt[k]=o[k]}
 /* ---------- leveli ---------- */
 const MAPS={tuzla:{name:'Tuzla',d:MAP,bg:'#f6f3ea'},gornja:{name:'Gornja Tuzla',d:MAP_GORNJA,bg:'#dde6c0'}};
 const LEVELS=[
@@ -203,7 +203,7 @@ const toplo=()=>{const F=nadjeno(LVL.map);let d=1e9;BLAGO[LVL.map].forEach(([x,y
 let state='demo',cd=0,time=0,got=0,best=sv.best[LVL.id]||0,lapT=0,lap=1,msg='',msgT=0;
 /* ---------- dodir: bez dugmadi na ekranu ---------- */
 const ptr=new Map;const TK=()=>opt.view==='kos'?.71:1;let dirT=0,stick=null,nosT=false,revT=false,stuckT=0;
-const tipT=()=>lud()?'Auto sam daje gas. Ti skreći, pali nitro i koči kad zatreba.':opt.kom==='dzo'?'Lijevo su gas i kočnica, desno je džojstik. '+(opt.cam==='rot'?'Povuci ga lijevo ili desno za skretanje.':'Povuci ga na stranu na koju auto treba ići.')+' Kočnica na mjestu je rikverc.':TIP[opt.kom];
+const tipT=()=>opt.kom==='dzo'?'Lijevo su gas i kočnica, desno je džojstik. '+(opt.cam==='rot'?'Povuci ga lijevo ili desno za skretanje.':'Povuci ga na stranu na koju auto treba ići.')+' Kočnica na mjestu je rikverc.':TIP[opt.kom];
 const TIP={prst:'Drži prst na ekranu i povuci kud želiš da auto ide. Povuci nazad za kočnicu. Drugi prst je nitro.',pola:'Auto sam daje gas. Drži lijevu ili desnu stranu ekrana za skretanje, obje za kočnicu. Nitro: dodirni brzinu.',dug:'Vozi dugmadima na dnu ekrana.'};
 const upT=e=>{ptr.delete(e.pointerId);if(stick?.id===e.pointerId)stick=null};
 function bindTouch(){cv.addEventListener('pointerdown',e=>{if(!touch||state==='demo'||state==='end'||paused||opt.kom==='dug')return;e.preventDefault();audio();try{cv.setPointerCapture(e.pointerId)}catch{}ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if((opt.kom==='prst'||opt.kom==='dzo'&&e.clientX>W*.42)&&!stick)stick={id:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY}});
@@ -248,7 +248,7 @@ const KARTE=[['jezera','Panonska jezera','jez','Tri slana jezera usred grada, na
  ['skola','Gornja Tuzla','sko','Nekad je bila važnija nego što izgleda: 1573. godine ovdje je bilo sjedište tuzlanskog kadiluka.'],
  ['eko','Eko park','eko','Zeleni kutak na istoku Gornje Tuzle. Najbolje mjesto da se motor malo ohladi.'],
  ['stad','Stadion Kalinovac','sta','Domaći teren na jugu Gornje Tuzle, blizu Jale.']].map(([id,n,k,d])=>({id,n,k,d}));
-sv.alb??=[];if(sv.vis.includes('kapija')&&!sv.alb.includes('kapija'))sv.alb.push('kapija');sv.dan??={zadnji:0,niz:0,rez:{}};
+sv.alb??=[];if(sv.vis.includes('kapija')&&!sv.alb.includes('kapija'))sv.alb.push('kapija');sv.dan??={zadnji:0,niz:0,rez:{},v:2};if(sv.dan.v!==2){sv.dan={zadnji:0,niz:0,rez:{},v:2};delete sv.ludR} /* v2: igrač sam vozi, stari rezultati ne važe */
 // crtež za sličicu
 function slika(k,on=1){const w=(x,y,a,b,n,m,c='#54708a')=>{let s='';for(let i=0;i<n;i++)for(let j=0;j<m;j++)s+=`<rect x="${x+i*a}" y="${y+j*b}" width="${a*.55}" height="${b*.5}" fill="${c}" stroke="none"/>`;return s},r=(x,y,a,b,c)=>`<rect x="${x}" y="${y}" width="${a}" height="${b}" fill="${c}"/>`,p=(d,c)=>`<path d="${d}" fill="${c}"/>`,o=(x,y,q,c)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${c}"/>`,dz=(z,t,m)=>r(112,18,8,66,'#fbfaf4')+p('M110 18L116 2L122 18Z',m)+r(108,34,16,4,'#e4e0d4')+r(42,56,58,30,z)+p('M46 56A25 25 0 0 1 96 56Z',t)+w(50,64,12,20,4,1),cr=(t,ob)=>r(40,52,56,34,'#f7f0dc')+p('M36 52L68 34L100 52Z',t)+r(98,30,18,56,'#f7f0dc')+(ob?p('M96 30Q94 18 107 8Q120 18 118 30Z',t):p('M95 30L107 6L119 30Z',t))+`<path d="M107 ${ob?8:6}v-7M104 ${ob?4:2}h6" stroke="#a8791c" stroke-width="2"/>`+w(48,62,14,20,3,1),dr=(x,y,q)=>r(x-2,y,4,q+12,'#6b4a34')+o(x,y-4,q,'#6fae55');
  const A={jez:o(128,22,11,'#ffcd28')+p('M0 62Q40 46 80 58T160 56V100H0Z','#f1dca6')+p('M14 78Q50 58 96 70T150 84Q90 104 14 78Z','#74c0da')+[[34,54,'#e2402f'],[76,50,'#3f8fd0'],[118,56,'#4fae5a']].map(([x,y,c])=>`<path d="M${x} ${y}v14"/>`+p(`M${x-12} ${y}A12 11 0 0 1 ${x+12} ${y}Z`,c)).join(''),
@@ -262,7 +262,7 @@ const MODD=[['turbo','Turbo dan','sve ide još brže'],['rampe','Dan rampi','ram
 const danBr=()=>{const d=new Date;return max(1,Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,24))/864e5)+1)};
 const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function ludLvl(dan){const s=dan?dan*7919+13:Math.random()*1e9|0,q=rng(s),i=dan?(dan*3+(dan/10|0))%LEVELS.length:q()*LEVELS.length|0,l=LEVELS[i];return{i,map:l.map,id:l.id,lc:l.lc,mode:'lud',dan,seed:s,mod:MODD[dan?(dan*5+(dan/6|0))%6:q()*6|0],sky:'dan',name:dan?'Ludilo #'+dan:'Ludilo, vježba',gdje:l.name}}
-const RANG=[[0,'Šetač'],[1.02,'Taksista'],[1.08,'Reli vozač'],[1.15,'Raketa'],[1.23,'Legenda Tuzle']],rang=q=>RANG.filter(r=>q>=r[0]).at(-1)[1],
+const RANG=[[0,'Šetač'],[.65,'Taksista'],[.88,'Reli vozač'],[1.04,'Raketa'],[1.17,'Legenda Tuzle']],rang=q=>RANG.filter(r=>q>=r[0]).at(-1)[1],
  // koliko bi auto na ovoj stazi prešlo samo od sebe: rang se mjeri prema tome
  osnova=()=>{let t=0;for(let k=0;k<N;k++)t+=DS/min(35,VM[k]*(VM[k]<9?1.15:1.42));return LT*LEN/t},km=m=>(m/1000).toFixed(2).replace('.',',')+' km';
 let kut=[],san=[],ramp=[],mrlja=[],dio=[],deb=[],trag=[],ef={},comb=0,combT=0,bod=0,air=0,s0L=0;
@@ -281,12 +281,12 @@ function komad(x,y,c,n,v=9){if(deb.length<140)for(let i=0;i<n;i++){const a=rnd()
 const SAR=['#e2402f','#ffcd28','#4fae5a','#3f8fd0','#ee7fa4','#9b62c4'];
 function poen(n){comb++;combT=3.4;bod+=n*min(8,1+(comb/8|0))}
 function moc(){const L=['raketa','div','magnet','krila','raketa'];if(imaMod('div'))L.push('div','div','div');const k=pick(L);ef[k]={raketa:3.2,div:6,magnet:8,krila:0}[k];if(k==='krila'){me.vz=12.5;me.z=max(me.z,.1)}say({raketa:'RAKETA!',div:'DIV!',magnet:'MAGNET!',krila:'KRILA!'}[k],1);beep(520,.1);beep(780,.25);komad(me.x,me.y,SAR,14)}
-// automatski gas, kočenje pred krivinu i lagano vođenje po cesti: igrač bira traku
-function ludVozi(n,dt){const boost=me.pad>0||n.nos||ef.raketa>0;n.hb=0;const br=key.d;n.th=br?0:1;n.br=br?1:0;
-  let vm=(boost?60:35+min(12,comb/3))*(imaMod('turbo')?1.14:1)*(.93+.07*me.pw0);for(let d=0;d<90;d+=6){const w=VM[floor(mod(me.s+d)/DS)%N],v=w*(w<9?1.1:(boost?1.72:1.42)+min(.22,comb/120));vm=min(vm,Math.sqrt(v*v+2*24*max(0,d-4)))}
+// igrač drži volan, gas i kočnicu; igra samo skine ludu brzinu pred krivinu i blago ispravi auto kad se volan pusti
+function ludVozi(n,dt){if(ef.raketa>0&&!n.br){n.th=1;n.nos=1}const boost=me.pad>0||n.nos,VK=d=>VM[floor(mod(me.s+d)/DS)%N];
+  let vm=(boost?60:37+min(12,comb/3))*(imaMod('turbo')?1.14:1)*(.93+.07*me.pw0);for(let d=0;d<90;d+=6){const w=VK(d),v=w*(w<9?1.35:boost?1.95:1.75);vm=min(vm,Math.sqrt(v*v+2*24*max(0,d-4)))}
   if(me.u>vm)me.u-=min(me.u-vm,46*dt);
-  if(me.off<13&&me.u>2){const v=me.u,uz=[-4,4,12,20].some(d=>VM[floor(mod(me.s+d)/DS)%N]<9),p=at(me.s+(uz?4:6)+v*.36,clamp(me.lat*(uz?.4:1)+n.st*(uz?.7:5),-LVL.lc-1.5,LVL.lc+1.5)),e=turn(me.a,atan2(p.y-me.y,p.x-me.x)),L=hypot(p.x-me.x,p.y-me.y),au=clamp(atan2(2*WB*sin(e),L)/smax(me)*1.15,-1,1);n.st=clamp(au+(uz?0:n.st*.12),-1,1);if(uz)me.a+=clamp(e,-.8,.8)*min(1,dt*4.5)}
-  if(me.z>0)n.st*=.8;if(stuckT>1.1){stuckT=0;back()}}
+  if(me.u>3&&me.z<=0){const e=turn(me.a,at(me.s+4).a);if(abs(n.st)<.15){if(abs(e)<.6&&me.off<13)me.a+=clamp(e*1.6,-.45,.45)*dt}else if([-4,4,12].some(d=>VK(d)<9))me.a+=n.st*1.3*dt}
+  if(me.z>0)n.st*=.8;if(stuckT>1.1&&n.th){stuckT=0;back()}}
 function ludKorak(dt){for(const k in ef)ef[k]-=dt;if((combT-=dt)<0)comb=0;
   const g=G0*(imaMod('mjesec')?.5:1);if(me.z>0||me.vz>0){me.vz-=g*dt;me.z+=me.vz*dt;air+=dt;if(me.z<=0){me.z=0;me.vz=0;if(air>.5){poen(Math.round(air*100));say(`Let ${air.toFixed(1).replace('.',',')} s`,.9);beep(300,.12);shake=.5;for(let i=0;i<8;i++)puff(me.x+J(3),me.y+J(3),.8)}air=0}}
   me.big=(me.big??1)+((ef.div>0?2:1)-(me.big??1))*min(1,dt*7);
@@ -301,7 +301,7 @@ function ludKorak(dt){for(const k in ef)ef[k]-=dt;if((combT-=dt)<0)comb=0;
   left-=dt;if(left<5&&left>0&&Math.ceil(left)!==lastB){lastB=Math.ceil(left);beep(440,.1)}if(left<=0)ludKraj()}
 const predjeno=()=>max(0,me.tot-s0L);
 function karta(){const L=KARTE.filter(k=>k.id!=='kapija'&&!sv.alb.includes(k.id));if(!L.length)return null;const k=pick(L);sv.alb.push(k.id);return k}
-function ludKraj(){clearTouch();document.body.classList.remove('lud');state='end';me.z=0;me.o=2;const m=Math.round(predjeno()),d=LVL.dan,prvi=d&&!sv.dan.rez[d],n=dio.filter(o=>o.ok).length,nove=[];let pay=10+got+Math.round(bod/250);
+function ludKraj(){clearTouch();state='end';me.z=0;me.o=2;const m=Math.round(predjeno()),d=LVL.dan,prvi=d&&!sv.dan.rez[d],n=dio.filter(o=>o.ok).length,nove=[];let pay=10+got+Math.round(bod/250);
   if(prvi){sv.dan.niz=sv.dan.zadnji===d-1?sv.dan.niz+1:1;sv.dan.zadnji=d;sv.dan.rez[d]={m,b:bod,n,q:+(m/osnova()).toFixed(3)};for(const k in sv.dan.rez)if(k<d-30)delete sv.dan.rez[k];const k=karta();if(k)nove.push(k);else pay+=100}
   if(n===3){if(sv.bon!==danBr()){const k=karta();if(k){nove.push(k);sv.bon=danBr()}else pay+=60}else pay+=30}
   sv.ludR=max(sv.ludR||0,m);sv.salt+=pay;save();res={lud:1,ok:false,t:`${km(m)}, ${rang(m/osnova())}`,d:`${bod} bodova, dijelovi sličice ${n}/3`,pay,nove,prvi,dan:d,zad:n===3&&!nove.length&&sv.alb.length>0};beep(880,.5);$('pause').hidden=true;for(const k in key)key[k]=0;show('end')}
@@ -311,7 +311,7 @@ function ludMeni(){const d=danBr(),l=ludLvl(d),r=sv.dan.rez[d],niz=sv.dan.zadnji
   return`<div class="danas"><strong>Ludilo #${d}</strong><p>${MAPS[l.map].name}, ${l.gdje}<br>${l.mod[1]}: ${l.mod[2]}</p>${r?`<p class="big">${km(r.m)}, ${rang(r.q)}</p><p>Nova staza za ${h} h ${mi} min</p>`:'<p>Danas svi voze istu stazu. Važi samo prvi pokušaj, a nagrada je nova sličica.</p>'}</div>
   <div class="o">${r?B('podijeli','Podijeli rezultat','class="go"')+B('dan','Vozi opet, ne važi'):B('dan','Kreni','class="go"')}${B('vj','Vježba na drugoj stazi')}</div>
   <p>Niz dana: <b class="mb">${niz}</b> Sličice: <b class="mb">${sv.alb.length}/${KARTE.length}</b> Rekord: <b class="mb">${sv.ludR?km(sv.ludR):'nema'}</b></p>
-  <p>Imaš ${LT} sekundi da stigneš što dalje. Auto sam daje gas, ti samo skreći. Hvataj kutije, skači preko rampi i skupi 3 dijela sličice.</p>`}
+  <p>Imaš ${LT} sekundi da stigneš što dalje. Drži gas i skreći. Hvataj kutije, skači preko rampi i skupi 3 dijela sličice.</p>`}
 function albMeni(){const o=KARTE.find(k=>k.id===kOpen&&sv.alb.includes(k.id));return`<p>Skupljeno ${sv.alb.length} od ${KARTE.length}. Novu sličicu donosi dnevno ludilo, a još jednu na dan sva 3 dijela sa staze.</p>${o?kartaH(o,1):''}<div class="alb">${KARTE.map(k=>{const i=sv.alb.includes(k.id);return B('kar:'+k.id,`${slika(k.k,i)}<small>${i?k.n:k.id==='kapija'?'Posjeti Kapiju u slobodnoj vožnji':'Još nije pronađeno'}</small>`,`${i?'':'disabled'} aria-pressed="${k.id===kOpen}"`)}).join('')}</div>`}
 async function podijeli(b){const d=danBr(),r=sv.dan.rez[d];if(!r)return;const T=`Tuzla Drift, ludilo #${d}\n🏁 ${km(r.m)}, ${rang(r.q)}\n🧩 ${'🟨'.repeat(r.n)}${'⬜'.repeat(3-r.n)}  🔥 niz: ${sv.dan.niz}\nhttps://ermin1990.github.io/tuzla-drift/`;try{if(touch&&navigator.share)await navigator.share({text:T});else{await navigator.clipboard.writeText(T);b.textContent='Kopirano'}}catch(e){if(e.name!=='AbortError')b.textContent='Nije uspjelo'}}
 /* crtanje */
@@ -333,9 +333,9 @@ const say=(t,d=2)=>{msg=t;msgT=d};
 const rank=()=>1+field.filter(c=>c.tot>me.tot).length;let pos=6,posT=0,total=0,paused=false,camA=0,camV=0;
 let gi=0,left=0,view=null,res=null;
 function reset(s){props();Object.assign(me,stats(sv.car),{c:sv.col,o:-3});wet=sky()==='kisa'?.92:1;field=LVL.mode==='dost'||slob()||lud()?[me]:[...cars];all=opt.traf&&!lud()?[...field,...civ]:field;gi=0;Object.assign(me,{z:0,vz:0,big:1,vrti:0,pw0:me.pw});if(lud()){me.pw*=2.3;me.gp=2.1}left=LVL.mode==='dost'?gates[0].t+(LVL.sky==='kisa'?14:7):LVL.mode==='elim'?32:0;for(const c of cars){const s0=c===me&&LVL.mode!=='race'?-8:c===cars[1]&&LVL.mode==='elim'?-53:c.s0;place(c,s0,clamp(c.o,-LVL.lc+.8,LVL.lc-.8));c.tot=s0;c.nitro=.5;c.off=0}civ.forEach((c,i)=>{c.tot=0;c.off=0;c.nitro=0;c.s=-999;place(c,me.s+130+i*42,clamp(c.o,-LVL.lc+.3,LVL.lc-.3))});pos=6;posT=total=0;camA=me.a;camV=0;paused=false;state=s;time=lapT=got=0;lap=1;skid.length=0;for(const x of salt)x.t=0;cam=null;rec=[];split=[];lmCur=null;lmT=0;good=good0=null;goodT=slN=0;loadGh();if(lud()){left=LT;s0L=me.tot}}
-function start(){clearTouch();reset('count');cd=3;lastB=4;if(slob()){state='race';say('Istražuj grad!',1.6)}audio();show(null);$('hint').hidden=true;$('pause').hidden=false;document.body.classList.toggle('lud',lud());$('help').textContent=touch?tipT():lud()?'Lijevo i desno skretanje, Shift nitro, dolje kočnica, P pauza':'Strelice ili WASD, razmak ručna, Shift nitro, R na stazu, P pauza, Z zoom'}
+function start(){clearTouch();reset('count');cd=3;lastB=4;if(slob()){state='race';say('Istražuj grad!',1.6)}audio();show(null);$('hint').hidden=true;$('pause').hidden=false;$('help').textContent=touch?tipT():lud()?'Gore gas, lijevo i desno skretanje, Shift nitro, dolje kočnica, P pauza':'Strelice ili WASD, razmak ručna, Shift nitro, R na stazu, P pauza, Z zoom'}
 let lastB=4;
-const touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&innerWidth<900;if(touch){document.body.classList.add('touch');if(!load('td-cam')){opt.cam='rot';store('td-cam',1);store('td-opt2',opt)}} // telefon: jednom prebaci na kameru koja prati auto
+const touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&innerWidth<900;if(touch)document.body.classList.add('touch');if(load('td-cam')!==2){opt.cam='rot';opt.view='kos';store('td-cam',2);store('td-opt2',opt)} // svima jednom postavi: prati auto, pod 45°
 const MAPK={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'h',ShiftLeft:'n',ShiftRight:'n'};
 const back=()=>{me.z=me.vz=0;if(slob()){const q=good0||good;if(q)Object.assign(me,{x:q[0],y:q[1],a:q[2],u:0,v:0,r:0,st:0,lp:null});else place(me,me.s,0);return}const t=ci===1?me.tot:max(me.tot-4,cpAt(ci-1));place(me,t,0);me.tot=t};
 const press=k=>{if(paused||!$('menu').hidden)return;if(state==='demo')start();audio();key[k]=1};
