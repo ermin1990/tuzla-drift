@@ -29,7 +29,7 @@ b{font-variant-numeric:tabular-nums;font:800 27px/1 Inter,system-ui,sans-serif}
 #box [aria-pressed=true]{background:#9fd6e8}#box button:disabled{opacity:.5;cursor:default}#box .go,#hint #go{background:#c9341f;color:#fff}
 #box small{display:block;font-weight:500;font-size:13px}#box p{margin:8px 0}#box .big{font:800 24px/1.2 Inter,system-ui,sans-serif}.new{background:#f7dd86;border:2px solid var(--ink);border-radius:9px;padding:8px 12px}
 nav{display:flex;gap:8px;margin-bottom:12px}nav button{flex:1}
-.o+.lv{margin-top:12px}.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#box .lv button{text-align:left;padding:8px 10px;display:flex;flex-direction:column;gap:3px}.lv svg{width:100%;height:78px}.lv path{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round}.lv em{font-style:normal;color:#a86400;font-size:18px;margin-top:auto}
+.lv{margin-top:12px}.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#box .lv button{text-align:left;padding:8px 10px;display:flex;flex-direction:column;gap:3px}.lv svg{width:100%;height:78px}.lv path{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round}.lv em{font-style:normal;color:#a86400;font-size:18px;margin-top:auto}
 #gc{width:100%;height:auto;max-height:190px;object-fit:cover;border:2px solid var(--ink);border-radius:10px;display:block}.cars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}.cars button{padding:6px!important}
 .bar{display:flex;align-items:center;gap:8px;margin:5px 0}.bar span{width:72px}.bar i{flex:1;height:13px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff}.bar u{display:block;height:100%;background:#3aa7c9}
 .up{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.col{display:flex;gap:8px;flex-wrap:wrap}#box .col button{width:44px;padding:0}#box .col [aria-pressed=true]{outline:3px solid #3aa7c9;outline-offset:2px}
@@ -38,6 +38,9 @@ nav{display:flex;gap:8px;margin-bottom:12px}nav button{flex:1}
 #box ol{margin:8px 0;padding:0;list-style-position:inside;columns:2}#box li.me{font-weight:800}#box li i{display:inline-block;width:14px;height:14px;border:2px solid var(--ink);border-radius:4px;margin:0 6px -1px 0}
 #hint button{margin:0 3px 6px}#pause{position:fixed;top:16px;left:50%;transform:translateX(-50%);min-height:46px;min-width:46px;font-size:18px}
 @media(max-width:620px){#pause{top:auto;bottom:142px}#box{padding:13px}.lv{grid-template-columns:repeat(2,minmax(0,1fr))}.lv svg{height:58px}.cars{grid-template-columns:repeat(3,minmax(0,1fr))}.o span{flex-basis:100%}#box .o button{padding:4px 9px}#box #act button{font-size:15px;padding:4px}}
+#lm{left:50%;bottom:64px;transform:translateX(-50%);text-align:center;width:max-content;max-width:min(88vw,420px);pointer-events:none}#lm b{font-size:20px;line-height:1.2}
+.touch.race #lm{left:50%;bottom:auto;top:158px;transform:translateX(-50%);background:#fbfaf6e8}.touch.race #lm b{font-size:16px}@media(max-height:480px){.touch.race #lm{top:58px;max-width:44vw}}
+#box .fr{display:block;width:100%;text-align:left;padding:10px 12px;margin:10px 0 0;background:#f7dd86}#box .fr+button{margin-top:8px}
 canvas#c{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#hint{max-width:min(92vw,520px)}
 body.touch.race:not(.dug):not(.dzo) .p{display:none}body.touch:not(.race) .p{display:none}
 .touch #reset{width:auto;height:46px;padding:0 16px;font-size:15px;left:50%;right:auto;bottom:34px;transform:translateX(-50%);background:#ffcd28}body.touch.race #reset{display:none}body.touch.race.lost #reset{display:block}body.touch.race.dug.lost #reset{bottom:196px}
@@ -65,6 +68,7 @@ a{color:inherit}
 <button id="pause" aria-label="Pauza" hidden>&#10073;&#10073;</button>
 <div id="menu" role="dialog" aria-modal="true" aria-labelledby="mt" hidden><div id="box"></div></div>
 <div id="msg" role="status"></div>
+<div class="k" id="lm" role="status" hidden></div>
 <div class="k" id="hint"><button id="go">Vozi</button><button data-v="lvl">Leveli</button><button data-v="gar">Garaža</button><button data-v="opt">Opcije</button><br><span id="tip">ili pritisni strelicu</span></div>
 <button class="p" data-k="l" style="left:14px" aria-label="Lijevo">&#9664;</button><button class="p" data-k="r" style="left:94px" aria-label="Desno">&#9654;</button><button class="p" data-k="d" style="right:94px;font-size:15px">Kočnica</button><button class="p" data-k="u" style="right:14px">GAS</button><button class="p" data-k="n" style="right:14px;bottom:142px;height:48px">Nitro</button><button class="p" id="reset">Vrati na stazu</button>
 <footer><span id="help">Demo: auto vozi sam dok ne kreneš.</span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></footer>
