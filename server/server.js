@@ -1,4 +1,4 @@
-// Tuzla Drift: sobe za zajedničku igru i sama igra na istoj adresi
+// Vožnja: sobe za zajedničku igru i sama igra na istoj adresi
 'use strict';
 const http=require('http'),fs=require('fs'),path=require('path'),zlib=require('zlib'),crypto=require('crypto');
 const {WebSocketServer}=require('ws');
@@ -71,5 +71,5 @@ web.on('upgrade',(q,so,g)=>{so.on('error',()=>{});const a=adresa(q);if(q.url.spl
       // domaćin se seli odmah da soba ne čeka
       if(s.dom===p.id&&!s.trka){const q=[...s.ig.values()].find(q=>q.ws);if(q)s.dom=q.id}provjeri(s);stanje(s)})})});
 setInterval(()=>{for(const ws of wss.clients){if(!ws.ziv){ws.terminate();continue}ws.ziv=false;ws.ping()}},15000).unref();
-web.listen(PORT,HOST,()=>console.log(`Tuzla Drift na http://${HOST}:${PORT}`));
+web.listen(PORT,HOST,()=>console.log(`Vožnja na http://${HOST}:${PORT}`));
 for(const s of['SIGTERM','SIGINT'])process.on(s,()=>{for(const w of wss.clients)w.close(1012);web.close(()=>process.exit(0));setTimeout(()=>process.exit(0),1500).unref()});

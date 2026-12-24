@@ -313,7 +313,7 @@ function ludMeni(){const d=danBr(),l=ludLvl(d),r=sv.dan.rez[d],niz=sv.dan.zadnji
   <p>Niz dana: <b class="mb">${niz}</b> Sličice: <b class="mb">${sv.alb.length}/${KARTE.length}</b> Rekord: <b class="mb">${sv.ludR?km(sv.ludR):'nema'}</b></p>
   <p>Imaš ${LT} sekundi da stigneš što dalje. Drži gas i skreći. Hvataj kutije, skači preko rampi i skupi 3 dijela sličice.</p>`}
 function albMeni(){const o=KARTE.find(k=>k.id===kOpen&&sv.alb.includes(k.id));return`<p>Skupljeno ${sv.alb.length} od ${KARTE.length}. Novu sličicu donosi dnevno ludilo, a još jednu na dan sva 3 dijela sa staze.</p>${o?kartaH(o,1):''}<div class="alb">${KARTE.map(k=>{const i=sv.alb.includes(k.id);return B('kar:'+k.id,`${slika(k.k,i)}<small>${i?k.n:k.id==='kapija'?'Posjeti Kapiju u slobodnoj vožnji':'Još nije pronađeno'}</small>`,`${i?'':'disabled'} aria-pressed="${k.id===kOpen}"`)}).join('')}</div>`}
-async function podijeli(b){const d=danBr(),r=sv.dan.rez[d];if(!r)return;const T=`Tuzla Drift, ludilo #${d}\n🏁 ${km(r.m)}, ${rang(r.q)}\n🧩 ${'🟨'.repeat(r.n)}${'⬜'.repeat(3-r.n)}  🔥 niz: ${sv.dan.niz}\nhttps://ermin1990.github.io/tuzla-drift/`;try{if(touch&&navigator.share)await navigator.share({text:T});else{await navigator.clipboard.writeText(T);b.textContent='Kopirano'}}catch(e){if(e.name!=='AbortError')b.textContent='Nije uspjelo'}}
+async function podijeli(b){const d=danBr(),r=sv.dan.rez[d];if(!r)return;const T=`Vožnja, ludilo #${d}\n🏁 ${km(r.m)}, ${rang(r.q)}\n🧩 ${'🟨'.repeat(r.n)}${'⬜'.repeat(3-r.n)}  🔥 niz: ${sv.dan.niz}\nhttps://voznja.infinitycreative.agency/`;try{if(touch&&navigator.share)await navigator.share({text:T});else{await navigator.clipboard.writeText(T);b.textContent='Kopirano'}}catch(e){if(e.name!=='AbortError')b.textContent='Nije uspjelo'}}
 /* crtanje */
 function ludTlo(v){for(const o of mrlja)if(v(o)){g.fillStyle='#c9341fd0';g.strokeStyle='#7d1c10';g.lineWidth=.2;g.beginPath();for(let i=0;i<9;i++){const a=i/9*6.283,q=2.2+(i*37%5)*.18;g[i?'lineTo':'moveTo'](o.x+cos(a)*q,o.y+sin(a)*q)}g.closePath();g.fill();g.stroke()}
   for(const o of ramp)if(v(o)){const c=cos(o.a),s=sin(o.a),P=(u,w,h)=>[o.x+c*u-s*w+TU[0]*h*(tilt?1:0),o.y+s*u+c*w+TU[1]*h*(tilt?1:0)],W=3.6,h=2;g.strokeStyle=INK;g.lineWidth=.22;g.fillStyle='#2b2a3344';g.fill(path([P(3,-W,0),P(5,-W,0),P(5,W,0),P(3,W,0)],1));for(const w of[-W,W])poly([P(-3,w,0),P(3,w,0),P(3,w,h)],'#a83a2a',1);poly([P(3,-W,0),P(3,W,0),P(3,W,h),P(3,-W,h)],'#8f2f2a',1);
@@ -350,7 +350,7 @@ function setLevel(i,fr){LI=i;LVL=fr===1?FREE[LEVELS[i].map]:fr||LEVELS[i];if(!fr
 const thumb=l=>{const p=MAPS[l.map].d.routes[l.id],b=box(p),k=88/max(b[2]-b[0],b[3]-b[1]);return`<svg viewBox="-6 -6 100 76" aria-hidden="true"><path d="M${p.map(q=>((q[0]-(b[0]+b[2])/2)*k*.7+44).toFixed(1)+' '+((q[1]-(b[1]+b[3])/2)*k*.7+32).toFixed(1)).join('L')}Z"/></svg>`};
 const hasNext=()=>LEVELS[LI+1]?.map===LVL.map;
 const tip=()=>{if(touch)$('tip').textContent=tipT()};
-function render(){const inRace=view==='pause',end=view==='end',f=document.activeElement?.dataset?.a;let h=`<header><h2 id="mt">${inRace?'Pauza':end?(res.lud?(res.dan?'Ludilo #'+res.dan:'Vježba'):res.ok?'Level prođen':'Kraj'):'Tuzla Drift'}</h2><b class="salt">So: ${sv.salt}</b></header>`,act='';
+function render(){const inRace=view==='pause',end=view==='end',f=document.activeElement?.dataset?.a;let h=`<header><h2 id="mt">${inRace?'Pauza':end?(res.lud?(res.dan?'Ludilo #'+res.dan:'Vježba'):res.ok?'Level prođen':'Kraj'):'Vožnja'}</h2><b class="salt">So: ${sv.salt}</b></header>`,act='';
   if(!inRace&&!end&&!(view==='mp'&&MP.soba))h+=`<nav>${[['lvl','Leveli'],['lud','Ludilo'],['mp','Zajedno'],['alb','Album'],['gar','Garaža'],['opt','Opcije']].map(([k,n])=>B('tab:'+k,n,`aria-pressed="${k===view}"`)).join('')}</nav>`;
   if(end)h+=`<p class="big">${res.t}</p><p>${res.d}</p><p>Zarađeno: <b class="salt">+${res.pay} soli</b></p>${res.list?`<ol>${res.list.map(c=>`<li${c===me?' class="me"':''}><i style="background:${c.c}"></i>${c.name}</li>`).join('')}</ol>`:''}${res.un?`<p class="new">Otključan je novi level: ${LEVELS[LI+1].name}</p>`:''}`;
   if(end&&res.lud)h+=(res.prvi?`<p>Rezultat dana je upisan. Niz: ${sv.dan.niz}.</p>`:res.dan?'<p>Ovo je bila vožnja za zabavu, važi prvi rezultat od danas.</p>':'')+(res.nove.length?`<p class="new">${res.nove.length>1?'Nove sličice u albumu!':'Nova sličica u albumu!'}</p>`+`<div class="nk">${res.nove.map(k=>kartaH(k,1)).join('')}</div>`:'')+(res.dan&&sv.dan.rez[res.dan]?`<div class="o">${B('podijeli','Podijeli rezultat')}</div>`:'');
@@ -378,13 +378,13 @@ $('box').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)retu
 $('box').onchange=e=>{if(e.target.id==='mps')mpSalji({t:'postavi',staza:+e.target.value})};$('box').oninput=e=>{if(e.target.id==='mpk')MP.kod=e.target.value.toUpperCase()};
 function pause(p){if(MP.on){clearTouch();for(const k in key)key[k]=0;show(p&&$('menu').hidden?'mp':null);return}if(p===paused||(state!=='race'&&state!=='count'))return;clearTouch();paused=p;for(const k in key)key[k]=0;show(p?'pause':null)}
 /* ---------- zajedno: sobe preko servera, svako vozi svoj auto lokalno ---------- */
-const SERVER='', // adresa servera kad igra nije otvorena s njega, npr. wss://domena/ws
+const SERVER='wss://voznja.infinitycreative.agency/ws', // za GitHub stranicu; inače je server na istoj adresi kao igra
  KASNI=130; // tuđi auti se crtaju malo u prošlosti da se kreću glatko
 const MP=window.MP={on:false,soba:null,r:[],rez:null,vrsta:'',por:'',kod:(new URLSearchParams(location.search).get('soba')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4),ws:null,off:null,poz:'',kraj:0};
-const mpUrl=()=>SERVER||(/(^|\.)github\.io$|claude/.test(location.host)||!/^http/.test(location.protocol)?'':location.protocol.replace('http','ws')+'//'+location.host+'/ws');
+const mpUrl=()=>(/\.github\.io$/.test(location.host)?SERVER:/claude/.test(location.host)||!/^http/.test(location.protocol)?'':location.protocol.replace('http','ws')+'//'+location.host+'/ws');
 const mpSalji=o=>{if(MP.ws?.readyState===1)MP.ws.send(JSON.stringify(o))},mpJa=()=>MP.soba?.ig.find(p=>p.id===MP.id),mpCrta=()=>{if(view==='mp')render()};
 const mpAuto=()=>({ime:load('td-ime')||'',c:sv.col,sh:stats(sv.car).sh|0});
-function mpVeza(prva){const u=mpUrl();if(!u){MP.por='Igra zajedno ne radi na ovoj adresi.';mpCrta();return}
+function mpVeza(prva){const u=mpUrl();if(!u){MP.por='Igra zajedno radi na voznja.infinitycreative.agency';mpCrta();return}
   MP.por='Spajam se...';mpCrta();let w;try{w=new WebSocket(u)}catch{MP.por='Server nije dostupan.';mpCrta();return}MP.ws=w;const rok=setTimeout(()=>w.close(),8000);
   w.onopen=()=>{clearTimeout(rok);MP.pok=0;MP.por='';MP.off=null;w.send(JSON.stringify(prva))};
   w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(MP.ws===w)mpPoruka(m)};
@@ -440,7 +440,7 @@ const mpIme=()=>{const v=$('mpi')?.value.trim();if(!v){MP.por='Upiši ime da te 
 async function mpKlik(a,x,b){if(a==='mpn'){if(mpIme())mpVeza({t:'novi',...mpAuto()})}
   else if(a==='mpu'){const k=($('mpk')?.value||'').toUpperCase().replace(/[^A-Z]/g,'');if(!mpIme())return;MP.kod=k;if(k.length!==4){MP.por='Kod sobe ima 4 slova.';render();return}mpVeza({t:'udji',kod:k,...mpAuto()})}
   else if(a==='mpx')mpIzadji();else if(a==='mpv')show(null);else if(a==='mpg')mpSalji({t:'kreni'});else if(a==='mpm')mpSalji({t:'postavi',mod:x});else if(a==='mpl')mpSalji({t:'postavi',krug:+x});
-  else if(a==='mpp'){const u=location.origin+location.pathname+'?soba='+MP.soba.kod;try{if(touch&&navigator.share)await navigator.share({title:'Tuzla Drift',text:'Uđi u sobu '+MP.soba.kod,url:u});else{await navigator.clipboard.writeText(u);b.textContent='Link je kopiran'}}catch(e){if(e.name!=='AbortError')b.textContent='Pošalji kod '+MP.soba.kod}}}
+  else if(a==='mpp'){const u=location.origin+location.pathname+'?soba='+MP.soba.kod;try{if(touch&&navigator.share)await navigator.share({title:'Vožnja',text:'Uđi u sobu '+MP.soba.kod,url:u});else{await navigator.clipboard.writeText(u);b.textContent='Link je kopiran'}}catch(e){if(e.name!=='AbortError')b.textContent='Pošalji kod '+MP.soba.kod}}}
 /* ---------- zvuk ---------- */
 let AC,E;
 function audio(){if(!opt.snd){AC?.suspend();return}try{if(!AC){AC=new AudioContext;const G=(v,to)=>{const n=AC.createGain();n.gain.value=v;n.connect(to);return n},lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=500;const eg=G(0,AC.destination);lp.connect(eg);
