@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="bs"><head><meta charset="utf-8">
+<title>Tuzla Drift primjer</title>
+<meta name="claude:search" content="Prikaz izgleda trkaće igre iz ptičije perspektive, nacrtane kao skica olovkom i vodenim bojama. Auto sam vozi krug po pravim ulicama Tuzle oko Panonskih jezera, a grad dobija boju kad prođe. Mapa je iz OpenStreetMapa.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&display=swap&subset=latin-ext">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#2b2a33;--paper:#fbfaf6;--red:#e2402f}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:18px/1.2 "Patrick Hand","Comic Sans MS",cursive}
+canvas{display:block}#c{position:fixed;inset:0;width:100%;height:100%}
+.k{position:fixed;background:var(--paper);border:2.5px solid var(--ink);border-radius:14px 9px 16px 8px/9px 15px 8px 14px;padding:8px 14px;box-shadow:3px 4px 0 #2b2a3330}
+#t{left:16px;top:16px;transform:rotate(-1.2deg)}
+h1{margin:0;font:400 34px/1 "Caveat Brush","Patrick Hand",cursive}
+#v{right:16px;top:16px;text-align:right;transform:rotate(1deg)}
+b{font:400 34px/1 "Caveat Brush","Patrick Hand",cursive}
+#s{right:16px;bottom:44px;width:170px}
+#n{height:16px;border:2px solid var(--ink);border-radius:8px 5px 9px 6px;margin-top:6px;overflow:hidden}
+#n i{display:block;height:100%;width:100%;transform-origin:left;background:repeating-linear-gradient(115deg,#3aa7c9 0 7px,#8fd3e6 7px 11px)}
+#m{left:16px;bottom:44px;padding:6px;transform:rotate(.8deg)}
+#m canvas{width:190px;height:140px}
+footer{position:fixed;left:0;right:0;bottom:0;padding:5px 16px;background:var(--paper);border-top:2px solid var(--ink);font-size:15px;display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:space-between}
+a{color:inherit}
+@media(max-width:620px){h1,b{font-size:25px}.k{padding:6px 10px}#s{width:130px;bottom:58px}#m{bottom:58px}#m canvas{width:122px;height:90px}body{font-size:16px}}
+</style></head><body>
+<canvas id="c" role="img" aria-label="Crtani prikaz trke kroz centar Tuzle"></canvas>
+<div class="k" id="t"><h1>Tuzla Drift</h1>Level 2: Oko Panonskih jezera</div>
+<div class="k" id="v"><b id="time">0:00,0</b><br><span id="pos"></span></div>
+<div class="k" id="m"><canvas id="mm" width="380" height="280"></canvas></div>
+<div class="k" id="s"><b id="kmh">0</b> km/h<br><span id="salt"></span><div id="n"><i></i></div></div>
+<footer><span>Ovo je samo prikaz izgleda: auto vozi sam.</span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></footer>
+<script src="mapa.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),INK='#2b2a33';
+let seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,J=a=>(rnd()-.5)*a;
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+// "Drhtava ruka": podijeli liniju i malo pomjeri tačke
+function wob(p,a,close){const o=[];const n=close?p.length:p.length-1;
+  for(let i=0;i<n;i++){const A=p[i],B=p[(i+1)%p.length],k=Math.max(1,Math.round(dist(A,B)/9));
+    for(let j=0;j<k;j++)o.push([A[0]+(B[0]-A[0])*j/k+J(a),A[1]+(B[1]-A[1])*j/k+J(a)])}
+  if(!close)o.push(p.at(-1));return o}
+function path(p,close){const q=new Path2D;p.forEach((v,i)=>i?q.lineTo(...v):q.moveTo(...v));if(close)q.closePath();return q}
+const box=p=>{const x=p.map(v=>v[0]),y=p.map(v=>v[1]);return[Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)]};
+const mk=(p,a,c)=>({p:path(wob(p,a,c),c),q:path(wob(p,a,c),c),b:box(p)});
+const roads=MAP.roads.filter(r=>!r[1]).sort((a,b)=>a[0]-b[0]).map(([w,,n,p])=>({w,n,...mk(p,.7)}));
+const paths=MAP.paths.map(p=>mk(p,.6)),river=MAP.river.map(p=>mk(p,1.5));
+const water=MAP.water.map(([n,p])=>({n,...mk(p,1.2,1)})),green=MAP.green.map(([k,p])=>({k,...mk(p,2,1)}));
+const ROOF=['#e8816a','#f0b35c','#e99a86','#d9705f','#f3cf7a','#a9c4d6','#dba7b4'];
+const blds=MAP.buildings.map(([h,p])=>{const b=box(p);return{h,pts:p,b,x:(b[0]+b[2])/2,y:(b[1]+b[3])/2,c:ROOF[rnd()*ROOF.length|0],j:p.map(()=>[J(.9),J(.9)]),k:0}});
+const trees=MAP.trees.map(([x,y,r])=>({x,y,r,k:0,p:path(Array.from({length:11},(_,i)=>{const a=i/11*6.283,q=r*(1+J(.4));return[Math.cos(a)*q,Math.sin(a)*q]}),1)}));
+// Natpisi ulica: na najdužoj ravnoj dionici, bez ponavljanja u blizini
+const labels=[];for(const[w,tun,n,p]of [...MAP.roads].sort((a,b)=>b[0]-a[0])){if(!n||tun||w<8)continue;
+  for(let s=0;s<p.length-1;s++){const A=p[s],B=p[s+1],best=dist(A,B),x=(A[0]+B[0])/2,y=(A[1]+B[1])/2;let a=Math.atan2(B[1]-A[1],B[0]-A[0]);if(Math.abs(a)>Math.PI/2)a+=Math.PI;
+  if(best<n.length*1.3||labels.some(l=>dist([l.x,l.y],[x,y])<(l.n===n?130:22)))continue;labels.push({n,x,y,a})}}
+// Staza, izglađena
+let R=MAP.routes.jezera;for(let t=0;t<2;t++)R=R.flatMap((a,i)=>{const b=R[(i+1)%R.length];return[[a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75]]});
+const cum=[0];R.forEach((a,i)=>cum.push(cum[i]+dist(a,R[(i+1)%R.length])));const LEN=cum.at(-1);
+function at(s,off=0){s=((s%LEN)+LEN)%LEN;let l=0,h=R.length;while(h-l>1){const m=(l+h)>>1;cum[m]<=s?l=m:h=m}
+  const A=R[l],B=R[(l+1)%R.length],d=cum[l+1]-cum[l]||1,f=(s-cum[l])/d,a=Math.atan2(B[1]-A[1],B[0]-A[0]);
+  return{x:A[0]+(B[0]-A[0])*f-Math.sin(a)*off,y:A[1]+(B[1]-A[1])*f+Math.cos(a)*off,a}}
+const turn=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
+const salt=[];for(let s=70;s<LEN;s+=95)for(let i=0;i<3;i++)salt.push({s:s+i*9,o:[-2,2][salt.length/3&1],got:0});
+const goat=at(230,8);
+const cars=[{c:'#e2402f',s:20,o:2.7,a:null},{c:'#3f8fd0',s:44,o:-2.7,a:null},{c:'#f2c230',s:0,o:-2.4,a:null}];
+const trail=[];let Z=6,W,H,cam,time=0,got=0,nitro=.6,spd=0,last=0;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;Z=Math.max(4.2,Math.min(7,W/190));g.setTransform(d,0,0,d,0,0);cv.d=d}
+addEventListener('resize',size);size();
+function car(o){const{x,y,a}=o.at;g.save();g.translate(x,y);g.rotate(a+(o.dr||0));g.scale(1.9,1.9);
+  g.fillStyle='#2b2a3338';g.fillRect(-2.3,-.7,5,2.3);g.fillStyle=INK;for(const[u,v]of[[-1.7,-1.25],[1,-1.25],[-1.7,.85],[1,.85]])g.fillRect(u,v,.95,.4);
+  g.lineWidth=.22;g.strokeStyle=INK;g.fillStyle=o.c;g.beginPath();g.roundRect(-2.4,-1.05,4.8,2.1,.55);g.fill();g.stroke();
+  g.fillStyle='#fff';g.fillRect(-2.25,-.22,4.4,.44);
+  g.fillStyle='#bfe3ee';g.beginPath();g.roundRect(-1.5,-.85,2.6,1.7,.35);g.fill();g.stroke();
+  g.fillStyle=o.c;g.beginPath();g.roundRect(-1,-.8,1.45,1.6,.2);g.fill();g.stroke();
+  g.fillStyle='#ffe98a';g.fillRect(2.05,-.85,.35,.5);g.fillRect(2.05,.35,.35,.5);g.restore()}
+function drawGoat(){g.save();g.translate(goat.x,goat.y);g.scale(1.5,1.5);g.lineWidth=.22;g.strokeStyle=INK;g.fillStyle='#fff';g.lineCap='round';
+  g.beginPath();for(const x of[-1.2,-.6,.7,1.2]){g.moveTo(x,.5);g.lineTo(x,2)}g.stroke();
+  g.beginPath();g.ellipse(0,0,1.8,1,0,0,7);g.fill();g.stroke();g.beginPath();g.ellipse(2,-1.1,.85,.6,.4,0,7);g.fill();g.stroke();
+  g.beginPath();g.moveTo(1.7,-1.6);g.quadraticCurveTo(1.5,-2.8,.6,-2.7);g.moveTo(2.1,-1.6);g.quadraticCurveTo(2.1,-3,1.2,-3.1);g.moveTo(2.3,-.6);g.lineTo(2.3,.2);g.stroke();
+  g.fillStyle=INK;g.beginPath();g.arc(2.1,-1.2,.14,0,7);g.fill();g.font='2.2px "Patrick Hand",cursive';g.fillText('Meee!',2.8,-2.4);g.restore()}
+function step(dt){time+=dt;const me=cars[0];const a=at(me.s).a,bend=Math.abs(turn(a,at(me.s+22).a));
+  const boost=nitro>.95||me.boost>0;if(nitro>.95)me.boost=2.5;me.boost=(me.boost||0)-dt;nitro=Math.max(0,Math.min(1,nitro-(boost?dt*.36:0)));
+  spd+=((boost?33:25)*(1-Math.min(.62,bend*.6))-spd)*Math.min(1,dt*2);me.s+=spd*dt;
+  cars[1].s=me.s+13+12*Math.sin(time*.23+1);cars[2].s=me.s-15-7*Math.sin(time*.31);
+  for(const s of salt){const d=((me.s-s.s)%LEN+LEN)%LEN;if(d<spd*dt+1&&!s.got){s.got=1;got++;nitro=Math.min(1,nitro+.09)}if(d>LEN/2)s.got=0}
+  for(const c of cars){const p=at(c.s,c.o),f=at(c.s+5,c.o),ta=Math.atan2(f.y-p.y,f.x-p.x);c.a=c.a==null?ta:c.a+turn(c.a,ta)*Math.min(1,dt*7);c.at={x:p.x,y:p.y,a:c.a};c.dr=turn(c.a,at(c.s+14).a)*.35}
+  trail.push([me.at.x,me.at.y,me.a+me.dr,Math.abs(me.dr)>.09]);if(trail.length>260)trail.shift();
+  const l=at(me.s+16);cam=cam?[cam[0]+(l.x-cam[0])*Math.min(1,dt*3),cam[1]+(l.y-cam[1])*Math.min(1,dt*3)]:[l.x,l.y]}
+function draw(dt){const[cx,cy]=cam,hw=W/2/Z+14,hh=H/2/Z+14,vis=b=>b[2]>cx-hw&&b[0]<cx+hw&&b[3]>cy-hh&&b[1]<cy+hh,me=cars[0].at;
+  g.setTransform(cv.d,0,0,cv.d,0,0);g.fillStyle='#fbfaf6';g.fillRect(0,0,W,H);
+  g.translate(W/2,H/2);g.scale(Z,Z);g.translate(-cx,-cy);g.lineJoin=g.lineCap='round';
+  g.strokeStyle='#8fb4d655';g.lineWidth=.16;g.beginPath();for(let x=Math.floor((cx-hw)/8)*8;x<cx+hw;x+=8){g.moveTo(x,cy-hh);g.lineTo(x,cy+hh)}for(let y=Math.floor((cy-hh)/8)*8;y<cy+hh;y+=8){g.moveTo(cx-hw,y);g.lineTo(cx+hw,y)}g.stroke();
+  for(const o of green)if(vis(o.b)){g.fillStyle=['#9fcf7a66','#e9a06a88','#f6dc9a88'][o.k];g.fill(o.p);g.strokeStyle='#5c8a4a88';g.lineWidth=.3;g.stroke(o.q)}
+  for(const o of river)if(vis(o.b)){g.strokeStyle=INK;g.lineWidth=15;g.stroke(o.p);g.strokeStyle='#8ecbe0';g.lineWidth=14.2;g.stroke(o.p);g.strokeStyle='#ffffff99';g.lineWidth=.5;g.setLineDash([5,7]);g.stroke(o.q);g.setLineDash([])}
+  for(const o of water)if(vis(o.b)){g.fillStyle='#7cc8e2';g.fill(o.p);g.save();g.clip(o.p);g.strokeStyle='#ffffff77';g.lineWidth=7;g.stroke(o.p);g.strokeStyle='#ffffffaa';g.lineWidth=.45;g.beginPath();
+      for(let y=o.b[1]+5;y<o.b[3];y+=9)for(let x=o.b[0]+(y*7%13);x<o.b[2];x+=21){const q=Math.sin(time*1.5+x+y);g.moveTo(x+q,y);g.quadraticCurveTo(x+2+q,y-1.8,x+4+q,y);g.quadraticCurveTo(x+6+q,y+1.8,x+8+q,y)}g.stroke();g.restore();
+      g.strokeStyle=INK;g.lineWidth=.5;g.stroke(o.p);g.lineWidth=.25;g.stroke(o.q)}
+  g.strokeStyle='#b59b7a';g.lineWidth=1;g.setLineDash([2,1.8]);for(const o of paths)if(vis(o.b))g.stroke(o.p);g.setLineDash([]);
+  const rs=roads.filter(o=>vis(o.b));g.strokeStyle=INK;for(const o of rs){g.lineWidth=o.w+1.1;g.stroke(o.p);g.lineWidth=o.w+.9;g.stroke(o.q)}
+  for(const o of rs){g.strokeStyle=o.w===6?'#f3e3cf':'#d9d8dc';g.lineWidth=o.w;g.stroke(o.p)}
+  g.strokeStyle='#fff';g.lineWidth=.45;g.setLineDash([3,3.5]);for(const o of rs)if(o.w>=8)g.stroke(o.p);g.setLineDash([]);
+  g.strokeStyle='#2b2a3366';g.lineWidth=.55;for(const o of[-1.2,1.2]){g.beginPath();trail.forEach((t,i)=>{const x=t[0]-Math.cos(t[2])*2-Math.sin(t[2])*o,y=t[1]-Math.sin(t[2])*2+Math.cos(t[2])*o;i&&t[3]?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()}
+  g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+  const txt=(n,x,y,a,f,c)=>{g.save();g.translate(x,y);g.rotate(a);g.font=f+'px "Patrick Hand",cursive';g.strokeStyle='#fbfaf6e6';g.lineWidth=f*.28;g.strokeText(n,0,0);g.fillStyle=c;g.fillText(n,0,0);g.restore()};
+  for(const l of labels)if(vis([l.x,l.y,l.x,l.y]))txt(l.n,l.x,l.y,l.a,3.6,INK);
+  g.textAlign='left';
+  for(const s of salt)if(!s.got){const p=at(s.s,s.o);if(!vis([p.x,p.y,p.x,p.y]))continue;g.save();g.translate(p.x,p.y);g.rotate(.5+Math.sin(time*2+s.s)*.2);g.fillStyle='#fff';g.strokeStyle='#2383a8';g.lineWidth=.35;g.beginPath();g.rect(-1.1,-1.1,2.2,2.2);g.fill();g.stroke();g.beginPath();g.moveTo(-1.1,-1.1);g.lineTo(-.3,-1.9);g.lineTo(1.9,-1.9);g.lineTo(1.9,.3);g.lineTo(1.1,1.1);g.moveTo(1.1,-1.1);g.lineTo(1.9,-1.9);g.stroke();g.restore()}
+  if(vis([goat.x,goat.y,goat.x,goat.y]))drawGoat();
+  for(const c of [cars[2],cars[1],cars[0]])car(c);
+  // oblačići prašine u driftu
+  trail.slice(-26).forEach((t,i)=>{if(t[3]&&i%4===0){g.strokeStyle='#2b2a3377';g.fillStyle='#ffffffbb';g.lineWidth=.2;g.beginPath();g.arc(t[0]-Math.cos(t[2])*3,t[1]-Math.sin(t[2])*3,.6+(26-i)*.07,0,7);g.fill();g.stroke()}});
+  const near=o=>{if(!o.k&&Math.hypot(o.x-me.x,o.y-me.y)<62)o.k=.01;if(o.k)o.k=Math.min(1,o.k+dt*1.3)};
+  for(const o of trees)if(vis([o.x,o.y,o.x,o.y])){near(o);g.save();g.translate(o.x,o.y);g.fillStyle='#2b2a3322';g.beginPath();g.arc(1,1.2,o.r,0,7);g.fill();g.fillStyle='#fbfaf6';g.fill(o.p);g.globalAlpha=o.k;g.fillStyle='#7dbb5e';g.fill(o.p);g.globalAlpha=1;g.strokeStyle=INK;g.lineWidth=.3;g.stroke(o.p);g.beginPath();g.arc(-.4,-.3,o.r*.45,3,5.4);g.stroke();g.restore()}
+  // zgrade sa lažnom perspektivom: krov se širi od centra kamere
+  const bs=blds.filter(o=>vis(o.b));for(const o of bs)o.d=Math.hypot(o.x-cx,o.y-cy);bs.sort((a,b)=>b.d-a.d);
+  for(const o of bs){near(o);const s=1+Math.min(o.h,30)*.0085,lo=o.pts,hi=lo.map(([x,y],i)=>[cx+(x-cx)*s+o.j[i][0]*.5,cy+(y-cy)*s-o.h*.12+o.j[i][1]*.5]);
+    g.strokeStyle=INK;g.lineWidth=.28;
+    lo.forEach((A,i)=>{const k=(i+1)%lo.length,B=lo[k];g.beginPath();g.moveTo(...A);g.lineTo(...B);g.lineTo(...hi[k]);g.lineTo(...hi[i]);g.closePath();g.fillStyle='#e6e3dc';g.fill();if(o.k){g.globalAlpha=o.k*.55;g.fillStyle=o.c;g.fill();g.globalAlpha=1}g.stroke()});
+    const r=path(hi,1);g.fillStyle='#fdfcf9';g.fill(r);
+    if(o.k){g.globalAlpha=o.k;g.save();g.clip(r);g.translate(.5,.6);g.fillStyle=o.c;g.fill(r);g.restore();g.globalAlpha=1}
+    g.lineWidth=.42;g.stroke(r);g.save();g.clip(r);g.lineWidth=.16;g.globalAlpha=.55;g.beginPath();const w=o.b[2]-o.b[0],h=o.b[3]-o.b[1];const rb=box(hi);for(let i=rb[0];i<rb[2]+h*.6;i+=3.2){g.moveTo(i,rb[1]);g.lineTo(i-(rb[3]-rb[1])*.5,rb[3])}g.stroke();g.restore()}
+  g.textAlign='center';
+  for(const o of water)if(o.n.startsWith('Panonsko')&&vis(o.b))txt(o.n,(o.b[0]+o.b[2])/2,(o.b[1]+o.b[3])/2,-.06,6,'#14607e');
+  g.textAlign='left'}
+const mm=$('mm').getContext('2d'),mb=box(R),ms=Math.min(350/(mb[2]-mb[0]),250/(mb[3]-mb[1])),mx=p=>[190+(p[0]-(mb[0]+mb[2])/2)*ms,140+(p[1]-(mb[1]+mb[3])/2)*ms];
+const mr=path(R.map(mx),1),mw=water.map((o,i)=>path(MAP.water[i][1].map(mx),1));
+function hud(){mm.clearRect(0,0,380,280);mm.fillStyle='#7cc8e2';mw.forEach(p=>mm.fill(p));mm.lineJoin='round';mm.strokeStyle=INK;mm.lineWidth=11;mm.stroke(mr);mm.strokeStyle='#fff';mm.lineWidth=6;mm.stroke(mr);
+  for(const c of[...cars].reverse()){const[x,y]=mx([c.at.x,c.at.y]);mm.fillStyle=c.c;mm.strokeStyle=INK;mm.lineWidth=3;mm.beginPath();mm.arc(x,y,c===cars[0]?11:8,0,7);mm.fill();mm.stroke()}
+  $('time').textContent=(time/60|0)+':'+(time%60).toFixed(1).padStart(4,'0').replace('.',',');$('kmh').textContent=Math.round(spd*3.6);$('salt').textContent='So za nitro: '+got;
+  $('pos').textContent='Mjesto '+(1+cars.filter(c=>c.s>cars[0].s).length)+' od 3, krug '+(1+(cars[0].s/LEN|0));$('n').firstChild.style.transform=`scaleX(${nitro})`}
+for(let i=0;i<360;i++){step(1/60);for(const o of[...blds,...trees])if(Math.hypot(o.x-cars[0].at.x,o.y-cars[0].at.y)<62)o.k=1}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!still)step(dt);draw(dt);hud();requestAnimationFrame(frame)}
+window.demo={step,draw,hud,cars,LEN};
+requestAnimationFrame(frame);
+}
+</script></body></html>
