@@ -445,11 +445,11 @@ async function mpKlik(a,x,b){if(a==='mpn'){if(mpIme())mpVeza({t:'novi',...mpAuto
 let AC,E;
 function audio(){if(!opt.snd){AC?.suspend();return}try{if(!AC){AC=new AudioContext;const G=(v,to)=>{const n=AC.createGain();n.gain.value=v;n.connect(to);return n},lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=500;const eg=G(0,AC.destination);lp.connect(eg);
     const os=[['sawtooth',.5],['square',.25]].map(([t,v])=>{const o=AC.createOscillator();o.type=t;o.connect(G(v,lp));o.start();return o});
-    const b=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const mkn=f=>{const s=AC.createBufferSource(),q=AC.createBiquadFilter(),n=G(0,AC.destination);s.buffer=b;s.loop=true;q.type='bandpass';q.frequency.value=f;s.connect(q);q.connect(n);s.start();return n};E={lp,eg,os,ty:mkn(1500),wi:mkn(420)}}AC.resume()}catch{}}
+    const b=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const mkn=f=>{const s=AC.createBufferSource(),q=AC.createBiquadFilter(),n=G(0,AC.destination);s.buffer=b;s.loop=true;q.type='bandpass';q.frequency.value=f;s.connect(q);q.connect(n);s.start();return n};E={lp,eg,os,ty:mkn(1500)}}AC.resume()}catch{}}
 function beep(f,d=.15,v=.08){if(!AC||!opt.snd)return;const o=AC.createOscillator(),n=AC.createGain();o.frequency.value=f;n.gain.setValueAtTime(v,AC.currentTime);n.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(n);n.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}
 const GR=[0,28,52,80,108,175];
 function sound(){if(!E)return;const on=opt.snd&&!paused&&(state==='race'||state==='count'),v=abs(me.u)*3.6,i=max(1,GR.findIndex(x=>x>v)),q=(v-GR[i-1])/(GR[i]-GR[i-1]),f=48+(i>1?35:0)+q*(i>1?75:110),t=AC.currentTime;
-  E.os[0].frequency.setTargetAtTime(f,t,.05);E.os[1].frequency.setTargetAtTime(f/2,t,.05);E.lp.frequency.setTargetAtTime(350+me.in.th*650+q*300,t,.08);E.eg.gain.setTargetAtTime(on?.05+me.in.th*.05:0,t,.06);E.ty.gain.setTargetAtTime(on&&me.lp?.05:0,t,.05);E.wi.gain.setTargetAtTime(on?min(.05,v*v*3e-6)+(me.in.nos?.06:0):0,t,.1)}
+  E.os[0].frequency.setTargetAtTime(f,t,.05);E.os[1].frequency.setTargetAtTime(f/2,t,.05);E.lp.frequency.setTargetAtTime(350+me.in.th*650+q*300,t,.08);E.eg.gain.setTargetAtTime(on?.05+me.in.th*.05:0,t,.06);E.ty.gain.setTargetAtTime(on&&me.lp?.05:0,t,.05)}
 
 let car0=null,look=[0,0],W,H,D=1,cam=null,zoom=1,acc=0,shake=0;
 function size(){D=min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D}addEventListener('resize',size);size();
@@ -457,7 +457,7 @@ function step(dt){msgT-=dt;
   if(state==='count'){const o=Math.ceil(cd);if(o!==lastB){lastB=o;beep(440)}cd-=dt;if(MP.on)cd=min(cd,(MP.t0-performance.now())/1000);say(String(clamp(o,1,3)),.2);if(cd<=0){state='race';say('Kreni!',1);beep(880,.4)}}
   else{time+=dt;lapT+=dt;me.fine=opt.drive==='fino'||state!=='race';if(state==='race')total+=dt;for(const c of all)if(c!==me||state!=='race')ai(c,dt);
     if(state==='race'){const n=me.in,t=(key.r?1:0)-(key.l?1:0);if(touch&&opt.kom!=='dug'&&!key.l&&!key.r&&!key.h&&(opt.kom==='dzo'||!key.u&&!key.d))touchIn(n,dt);else{n.st+=clamp(t-n.st,-dt*(t?8:12),dt*(t?8:12));n.th=key.u?1:0;n.br=key.d?1:0;n.hb=key.h?1:0;n.nos=key.n&&key.u&&me.nitro>0?1:0;if(n.nos)me.nitro=max(0,me.nitro-dt*.28/me.nz)}if(lud())ludVozi(n,dt);stuckT=abs(me.u)<1.2&&total>3?stuckT+dt:0;if(stuckT>.3&&n.th&&abs(n.st)>.3){me.a+=n.st*1.7*dt;me.x-=cos(me.a)*.8*dt;me.y-=sin(me.a)*.8*dt} /* nos u ivičnjaku: gas i skretanje ga otkače */}
-    for(const c of all){c.road=onRoad(c.x,c.y);c.pad-=dt;c.draft=0;if(!c.civ){for(const p of pads)if(hypot(p.x-c.x,p.y-c.y)<4&&c.pad<=0){c.pad=1.1;if(c===me){if(lud())poen(15);else say('Ubrzanje!',.8);beep(660,.25)}}
+    for(const c of all){c.road=onRoad(c.x,c.y);c.pad-=dt;c.draft=0;if(!c.civ){for(const p of pads)if(hypot(p.x-c.x,p.y-c.y)<4&&c.pad<=0){c.pad=1.1;if(c===me){if(lud())poen(15);else say('Ubrzanje!',.8)}}
       for(const q of all)if(q!==c&&q.dir>0&&c.u>14){const X=q.x-c.x,Y=q.y-c.y,f=X*cos(c.a)+Y*sin(c.a),l=-X*sin(c.a)+Y*cos(c.a);if(f>4&&f<24&&abs(l)<2.4)c.draft=1}}}
     if(me.draft)me.nitro=min(1,me.nitro+dt*.09);
     acc+=dt;while(acc>=1/120){acc-=1/120;for(const c of all){phys(c,1/120);collide(c);rail(c)}for(let i=0;i<all.length;i++)for(let j=0;j<i;j++)if(abs(all[i].x-all[j].x)<6&&abs(all[i].y-all[j].y)<6)cars2(all[i],all[j]);if(MP.on)mpSudar()}
