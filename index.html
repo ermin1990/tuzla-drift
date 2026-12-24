@@ -41,6 +41,10 @@ nav{display:flex;gap:8px;margin-bottom:12px}nav button{flex:1}
 #lm{left:50%;bottom:64px;transform:translateX(-50%);text-align:center;width:max-content;max-width:min(88vw,420px);pointer-events:none}#lm b{font-size:20px;line-height:1.2}
 .touch.race #lm{left:50%;bottom:auto;top:158px;transform:translateX(-50%);background:#fbfaf6e8}.touch.race #lm b{font-size:16px}@media(max-height:480px){.touch.race #lm{top:58px;max-width:44vw}}
 #box .fr{display:block;width:100%;text-align:left;padding:10px 12px;margin:10px 0 0;background:#f7dd86}#box .fr+button{margin-top:8px}
+#hint .lb{background:#ffcd28;font-weight:800}nav{flex-wrap:wrap}@media(max-width:620px){nav{gap:5px}#box nav button{padding:6px 4px;font-size:13px;flex:1 1 auto}}
+.danas{background:#f7dd86;border:2px solid var(--ink);border-radius:12px;padding:12px 14px}.danas strong{font:800 24px/1.1 Inter,system-ui,sans-serif}#box .danas p{margin:6px 0 0}.mb{font-size:17px;margin-right:12px}
+.mb{white-space:nowrap}body.lud .p[data-k=u]{display:none!important}.alb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#box .alb button{padding:5px;text-align:left;display:flex;flex-direction:column;gap:4px}.alb svg,.kar svg{display:block;width:100%;height:auto;border-radius:6px}@media(max-width:620px){.alb{grid-template-columns:repeat(3,minmax(0,1fr))}#box .alb small{font-size:12px}}
+.kar{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:8px;margin:10px auto;max-width:340px;transform:rotate(-1deg);box-shadow:4px 5px 0 #2b2a3330;animation:okr .6s cubic-bezier(.2,1.4,.4,1)}.nk{display:flex;gap:14px}@media(max-width:620px){.nk{display:block}.nk .kar{max-width:270px}}.nk .kar{flex:1}.kar strong{display:block;margin-top:8px;font:800 19px/1.2 Inter,system-ui,sans-serif}#box .kar p{margin:4px 0 2px}@keyframes okr{from{transform:rotateY(90deg) scale(.6)}}@media(prefers-reduced-motion:reduce){.kar{animation:none}}
 canvas#c{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#hint{max-width:min(92vw,520px)}
 body.touch.race:not(.dug):not(.dzo) .p{display:none}body.touch:not(.race) .p{display:none}
 .touch #reset{width:auto;height:46px;padding:0 16px;font-size:15px;left:50%;right:auto;bottom:34px;transform:translateX(-50%);background:#ffcd28}body.touch.race #reset{display:none}body.touch.race.lost #reset{display:block}body.touch.race.dug.lost #reset{bottom:196px}
@@ -69,7 +73,7 @@ a{color:inherit}
 <div id="menu" role="dialog" aria-modal="true" aria-labelledby="mt" hidden><div id="box"></div></div>
 <div id="msg" role="status"></div>
 <div class="k" id="lm" role="status" hidden></div>
-<div class="k" id="hint"><button id="go">Vozi</button><button data-v="lvl">Leveli</button><button data-v="gar">Garaža</button><button data-v="opt">Opcije</button><br><span id="tip">ili pritisni strelicu</span></div>
+<div class="k" id="hint"><button id="go">Vozi</button><button data-v="lud" class="lb">Ludilo</button><button data-v="alb">Album</button><button data-v="lvl">Leveli</button><button data-v="gar">Garaža</button><button data-v="opt">Opcije</button><br><span id="tip">ili pritisni strelicu</span></div>
 <button class="p" data-k="l" style="left:14px" aria-label="Lijevo">&#9664;</button><button class="p" data-k="r" style="left:94px" aria-label="Desno">&#9654;</button><button class="p" data-k="d" style="right:94px;font-size:15px">Kočnica</button><button class="p" data-k="u" style="right:14px">GAS</button><button class="p" data-k="n" style="right:14px;bottom:142px;height:48px">Nitro</button><button class="p" id="reset">Vrati na stazu</button>
 <footer><span id="help">Demo: auto vozi sam dok ne kreneš.</span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></footer>
 <script src="mapa.js"></script>

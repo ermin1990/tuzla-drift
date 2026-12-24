@@ -5,6 +5,9 @@ Trkačka igra u pregledniku na stvarnim ulicama Tuzle i Gornje Tuzle, u nacrtano
 **Igraj: https://ermin1990.github.io/tuzla-drift/**
 
 - 10 levela na dvije mape: trke, ispadanje i dostava ćevapa
+- **Ludilo**: 75 sekundi bez drugih auta, s raketama, rampama, moćima i nagradama. Svaki dan je nova staza, ista za sve, a važi samo prvi pokušaj
+- **Album**: 18 sličica poznatih mjesta s kratkom pričom o svakom
+- slobodna vožnja sa skrivenim ćevapima i kozama, te duh tvog najboljeg kruga
 - obavezne kontrolne tačke, garaža, nadogradnje, kiša i noć
 - radi na računaru i na telefonu
 
