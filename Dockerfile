@@ -3,7 +3,8 @@ WORKDIR /app/server
 COPY server/package*.json ./
 RUN npm ci --omit=dev --no-fund --no-audit
 COPY server/server.js ./
-COPY index.html igra.js mapa.js mapa-gornja.js /app/
+COPY igra.html igra.js mapa.js mapa-gornja.js /app/
+COPY slike/podijeli.jpg slike/ikona.svg /app/slike/
 ENV HOST=0.0.0.0 PORT=8090 PROXY=1
 USER node
 EXPOSE 8090

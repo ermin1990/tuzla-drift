@@ -2,7 +2,17 @@
 
 Trkačka igra u pregledniku na stvarnim ulicama Tuzle i Gornje Tuzle, u nacrtanom stilu.
 
-**Igraj: https://voznja.infinitycreative.agency** (ili https://ermin1990.github.io/tuzla-drift/)
+[![Osam auta juri pored Panonskih jezera](slike/podijeli.jpg)](https://voznja.infinitycreative.agency)
+
+### [Igraj besplatno na voznja.infinitycreative.agency](https://voznja.infinitycreative.agency)
+
+Napravi sobu, pošalji kod i vozite zajedno. Radi na telefonu i računaru, bez instalacije i prijave. [Pogledaj kako igra izgleda](https://ermin1990.github.io/tuzla-drift/).
+
+| Ludilo na telefonu | Album | Garaža |
+|---|---|---|
+| <img src="slike/telefon-1.webp" width="230" alt="Ludilo na telefonu"> | <img src="slike/album.webp" width="260" alt="Album sličica"> | <img src="slike/garaza.webp" width="260" alt="Garaža"> |
+
+![Noćna trka ulicom Maršala Tita](slike/noc.webp)
 
 - 10 levela na dvije mape: trke, ispadanje i dostava ćevapa
 - **Ludilo**: 75 sekundi bez drugih auta, s raketama, rampama, moćima i nagradama. Svaki dan je nova staza, ista za sve, a važi samo prvi pokušaj
@@ -33,7 +43,7 @@ Nema instalacije ni builda:
 python3 -m http.server 8642
 ```
 
-Zatim otvori http://localhost:8642. Za igru zajedno treba server, koji servira i samu igru:
+Zatim otvori http://localhost:8642/igra.html. Za igru zajedno treba server, koji servira i samu igru:
 
 ```bash
 cd server && npm install && node server.js
@@ -43,6 +53,9 @@ Zatim otvori http://localhost:8090. Postavke (varijable okruženja): `PORT`, `HO
 
 ## Fajlovi
 
+- `index.html`: naslovna stranica na GitHubu
+- `igra.html`: stranica igre (server je daje na `/`)
+- `slike/`: slike i snimak za naslovnu
 - `igra.js`: cijela igra (Canvas 2D, bez biblioteka)
 - `server/`: server za igru zajedno (Node, `ws`)
 - `mapa.js`, `mapa-gornja.js`: podaci mapa

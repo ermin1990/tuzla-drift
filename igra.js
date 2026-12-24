@@ -440,7 +440,7 @@ const mpIme=()=>{const v=$('mpi')?.value.trim();if(!v){MP.por='Upiši ime da te 
 async function mpKlik(a,x,b){if(a==='mpn'){if(mpIme())mpVeza({t:'novi',...mpAuto()})}
   else if(a==='mpu'){const k=($('mpk')?.value||'').toUpperCase().replace(/[^A-Z]/g,'');if(!mpIme())return;MP.kod=k;if(k.length!==4){MP.por='Kod sobe ima 4 slova.';render();return}mpVeza({t:'udji',kod:k,...mpAuto()})}
   else if(a==='mpx')mpIzadji();else if(a==='mpv')show(null);else if(a==='mpg')mpSalji({t:'kreni'});else if(a==='mpm')mpSalji({t:'postavi',mod:x});else if(a==='mpl')mpSalji({t:'postavi',krug:+x});
-  else if(a==='mpp'){const u=location.origin+location.pathname+'?soba='+MP.soba.kod;try{if(touch&&navigator.share)await navigator.share({title:'Vožnja',text:'Uđi u sobu '+MP.soba.kod,url:u});else{await navigator.clipboard.writeText(u);b.textContent='Link je kopiran'}}catch(e){if(e.name!=='AbortError')b.textContent='Pošalji kod '+MP.soba.kod}}}
+  else if(a==='mpp'){const u=(/\.github\.io$/.test(location.host)?'https://voznja.infinitycreative.agency/':location.origin+location.pathname)+'?soba='+MP.soba.kod;try{if(touch&&navigator.share)await navigator.share({title:'Vožnja',text:'Uđi u sobu '+MP.soba.kod,url:u});else{await navigator.clipboard.writeText(u);b.textContent='Link je kopiran'}}catch(e){if(e.name!=='AbortError')b.textContent='Pošalji kod '+MP.soba.kod}}}
 /* ---------- zvuk ---------- */
 let AC,E;
 function audio(){if(!opt.snd){AC?.suspend();return}try{if(!AC){AC=new AudioContext;const G=(v,to)=>{const n=AC.createGain();n.gain.value=v;n.connect(to);return n},lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=500;const eg=G(0,AC.destination);lp.connect(eg);

@@ -1,83 +1,148 @@
 <!DOCTYPE html>
 <html lang="bs"><head><meta charset="utf-8">
-<title>Vožnja</title>
-<meta name="claude:search" content="Trkaća igra iz ptičije perspektive u crtanom stilu. Vozi se tastaturom ili dodirom po pravim ulicama Tuzle i Gornje Tuzle, protiv pet protivnika, sa saobraćajem, zavjetrinom, nitrom, deset levela, garažom s autima i poboljšanjima, pauzom, zumiranjem i opcijama. Mapa je iz OpenStreetMapa.">
+<script>if(/[?&]soba=/.test(location.search))location.replace('https://voznja.infinitycreative.agency/'+location.search)</script>
+<title>Vožnja: trke po pravim ulicama Tuzle</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Besplatna trkačka igra u pregledniku, na pravim ulicama Tuzle i Gornje Tuzle. Napravi sobu, pošalji kod i vozite zajedno, do 8 igrača.">
+<meta name="theme-color" content="#2b2a33">
+<link rel="canonical" href="https://ermin1990.github.io/tuzla-drift/">
+<meta property="og:type" content="website"><meta property="og:locale" content="bs_BA"><meta property="og:site_name" content="Vožnja">
+<meta property="og:title" content="Vožnja: trke po pravim ulicama Tuzle">
+<meta property="og:description" content="Napravi sobu, pošalji kod i vozite zajedno. Do 8 igrača, na telefonu i računaru, bez instalacije.">
+<meta property="og:url" content="https://ermin1990.github.io/tuzla-drift/">
+<meta property="og:image" content="https://ermin1990.github.io/tuzla-drift/slike/podijeli.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Nacrtani auti s imenima igrača jure ulicom pored Panonskih jezera">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="slike/ikona.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&display=swap">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:light;--ink:#2b2a33;--paper:#fbfaf6;--red:#e2402f}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:500 15px/1.35 Inter,system-ui,sans-serif}
-canvas{display:block}#c{position:fixed;inset:0;width:100%;height:100%}
-.k{position:fixed;background:var(--paper);border:2.5px solid var(--ink);border-radius:14px 9px 16px 8px/9px 15px 8px 14px;padding:8px 14px;box-shadow:3px 4px 0 #2b2a3330}
-#t{left:16px;top:16px;transform:rotate(-1.2deg)}
-h1{margin:0;font:800 27px/1 Inter,system-ui,sans-serif}
-#v{right:16px;top:16px;text-align:right;transform:rotate(1deg)}
-b{font-variant-numeric:tabular-nums;font:800 27px/1 Inter,system-ui,sans-serif}
-#s{right:16px;bottom:44px;width:170px}
-#n{height:16px;border:2px solid var(--ink);border-radius:8px 5px 9px 6px;margin-top:6px;overflow:hidden}
-#n i{display:block;height:100%;width:100%;transform-origin:left;background:repeating-linear-gradient(115deg,#3aa7c9 0 7px,#8fd3e6 7px 11px)}
-#m{left:16px;bottom:44px;padding:6px;transform:rotate(.8deg)}
-#m canvas{width:190px;height:140px}
-[hidden]{display:none!important}#hint{left:50%;bottom:19%;transform:translateX(-50%);text-align:center;width:max-content;max-width:88vw}#go{font:800 22px/1 Inter,system-ui,sans-serif;color:#fff;background:var(--red);border:2.5px solid var(--ink);border-radius:12px 8px 13px 7px;padding:9px 26px;margin-bottom:6px;cursor:pointer}button:focus-visible{outline:3px solid #3aa7c9;outline-offset:2px}
-#msg{position:fixed;left:0;right:0;top:24%;text-align:center;font:800 45px/1 Inter,system-ui,sans-serif;-webkit-text-stroke:8px var(--paper);paint-order:stroke fill;pointer-events:none}
-.p{display:none;position:fixed;bottom:60px;width:72px;height:72px;border:2.5px solid var(--ink);border-radius:18px 14px 19px 13px;background:#fbfaf6e0;font:800 19px/1 Inter,system-ui,sans-serif;color:var(--ink);touch-action:none;user-select:none;-webkit-user-select:none;padding:0}.touch .p{display:block}.touch #m{bottom:auto;top:92px}.touch #s{bottom:auto;top:92px}#reset{height:44px;width:44px;bottom:142px;left:14px}
-#menu{position:fixed;inset:0;display:grid;place-items:center;background:#2b2a3355;overflow:auto;padding:14px;z-index:5}
-#box{background:var(--paper);border:2.5px solid var(--ink);border-radius:18px 12px 20px 11px;padding:18px 20px;width:min(660px,100%);box-shadow:5px 6px 0 #2b2a3340}
-#box header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}h2{margin:0;font:800 28px/1.1 Inter,system-ui,sans-serif}.salt{font:800 16px/1 Inter,system-ui,sans-serif;color:#14607e}
-#box button,#hint button,#pause{font:600 15px/1.25 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px 7px 11px 8px;min-height:44px;padding:6px 13px;cursor:pointer}
-#box [aria-pressed=true]{background:#9fd6e8}#box button:disabled{opacity:.5;cursor:default}#box .go,#hint #go{background:#c9341f;color:#fff}
-#box small{display:block;font-weight:500;font-size:13px}#box p{margin:8px 0}#box .big{font:800 24px/1.2 Inter,system-ui,sans-serif}.new{background:#f7dd86;border:2px solid var(--ink);border-radius:9px;padding:8px 12px}
-nav{display:flex;gap:8px;margin-bottom:12px}nav button{flex:1}
-.lv{margin-top:12px}.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#box .lv button{text-align:left;padding:8px 10px;display:flex;flex-direction:column;gap:3px}.lv svg{width:100%;height:78px}.lv path{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round}.lv em{font-style:normal;color:#a86400;font-size:18px;margin-top:auto}
-#gc{width:100%;height:auto;max-height:190px;object-fit:cover;border:2px solid var(--ink);border-radius:10px;display:block}.cars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}.cars button{padding:6px!important}
-.bar{display:flex;align-items:center;gap:8px;margin:5px 0}.bar span{width:72px}.bar i{flex:1;height:13px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff}.bar u{display:block;height:100%;background:#3aa7c9}
-.up{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.col{display:flex;gap:8px;flex-wrap:wrap}#box .col button{width:44px;padding:0}#box .col [aria-pressed=true]{outline:3px solid #3aa7c9;outline-offset:2px}
-.o{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:7px}.o span{flex:0 0 88px}#box .o button{min-height:40px}
-#act{display:flex;gap:10px;margin-top:16px}#box #act button{flex:1;min-height:50px;font-weight:800;font-size:17px}
-#box ol{margin:8px 0;padding:0;list-style-position:inside;columns:2}#box li.me{font-weight:800}#box li i{display:inline-block;width:14px;height:14px;border:2px solid var(--ink);border-radius:4px;margin:0 6px -1px 0}
-#hint button{margin:0 3px 6px}#pause{position:fixed;top:16px;left:50%;transform:translateX(-50%);min-height:46px;min-width:46px;font-size:18px}
-@media(max-width:620px){#pause{top:auto;bottom:142px}#box{padding:13px}.lv{grid-template-columns:repeat(2,minmax(0,1fr))}.lv svg{height:58px}.cars{grid-template-columns:repeat(3,minmax(0,1fr))}.o span{flex-basis:100%}#box .o button{padding:4px 9px}#box #act button{font-size:15px;padding:4px}}
-#lm{left:50%;bottom:64px;transform:translateX(-50%);text-align:center;width:max-content;max-width:min(88vw,420px);pointer-events:none}#lm b{font-size:20px;line-height:1.2}
-.touch.race #lm{left:50%;bottom:auto;top:158px;transform:translateX(-50%);background:#fbfaf6e8}.touch.race #lm b{font-size:16px}@media(max-height:480px){.touch.race #lm{top:58px;max-width:44vw}}
-#box .fr{display:block;width:100%;text-align:left;padding:10px 12px;margin:10px 0 0;background:#f7dd86}#box .fr+button{margin-top:8px}
-#hint .zj{background:#a9d08a;font-weight:800}#box input,#box select{font:inherit;min-height:44px;padding:6px 10px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:inherit;min-width:0;max-width:100%}#box input{width:190px}#box .kod{width:110px;text-transform:uppercase;letter-spacing:3px;font-weight:800}.o label{min-width:92px}.sob{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}.sob strong{letter-spacing:5px;flex:1}#box .mpr{display:block;columns:1;list-style:none;margin:8px 0;padding:0}.mpr li{display:flex;align-items:center;gap:9px;padding:7px 9px;border-bottom:1.5px solid #2b2a3322}.mpr li.me{background:#cfe6f1;border-radius:8px}.mpr i{width:16px;height:16px;border:2px solid var(--ink);border-radius:5px;flex:none}.mpr span{flex:1;overflow-wrap:anywhere}.mpr em{font-style:normal;font-weight:800;min-width:34px;text-align:right}
-#hint .lb{background:#ffcd28;font-weight:800}nav{flex-wrap:wrap}@media(max-width:620px){nav{gap:5px}#box nav button{padding:6px 4px;font-size:13px;flex:1 1 auto}}
-.danas{background:#f7dd86;border:2px solid var(--ink);border-radius:12px;padding:12px 14px}.danas strong{font:800 24px/1.1 Inter,system-ui,sans-serif}#box .danas p{margin:6px 0 0}.mb{font-size:17px;margin-right:12px}
-.mb{white-space:nowrap}.alb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#box .alb button{padding:5px;text-align:left;display:flex;flex-direction:column;gap:4px}.alb svg,.kar svg{display:block;width:100%;height:auto;border-radius:6px}@media(max-width:620px){.alb{grid-template-columns:repeat(3,minmax(0,1fr))}#box .alb small{font-size:12px}}
-.kar{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:8px;margin:10px auto;max-width:340px;transform:rotate(-1deg);box-shadow:4px 5px 0 #2b2a3330;animation:okr .6s cubic-bezier(.2,1.4,.4,1)}.nk{display:flex;gap:14px}@media(max-width:620px){.nk{display:block}.nk .kar{max-width:270px}}.nk .kar{flex:1}.kar strong{display:block;margin-top:8px;font:800 19px/1.2 Inter,system-ui,sans-serif}#box .kar p{margin:4px 0 2px}@keyframes okr{from{transform:rotateY(90deg) scale(.6)}}@media(prefers-reduced-motion:reduce){.kar{animation:none}}
-canvas#c{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#hint{max-width:min(92vw,520px)}
-body.touch.race:not(.dug):not(.dzo) .p{display:none}body.touch:not(.race) .p{display:none}
-.touch #reset{width:auto;height:46px;padding:0 16px;font-size:15px;left:50%;right:auto;bottom:34px;transform:translateX(-50%);background:#ffcd28}body.touch.race #reset{display:none}body.touch.race.lost #reset{display:block}body.touch.race.dug.lost #reset{bottom:196px}
-.touch.race #t{display:none}.touch.race .k{padding:5px 9px;border-width:2px;transform:none;box-shadow:none;background:#fbfaf6d9}
-.touch.race #m{left:8px;top:8px;bottom:auto;padding:3px}.touch.race #m canvas{width:92px;height:68px;display:block}
-.touch.race #v{right:8px;top:8px;font-size:12.5px;line-height:1.25}.touch.race #v b,.touch.race #s b{font-size:18px}
-.touch.race #s{right:8px;top:82px;bottom:auto;width:118px;font-size:12.5px;line-height:1.25}.touch.race #n{height:11px;margin-top:3px}
-.touch.race #pause{left:112px;top:8px;bottom:auto;transform:none;min-width:44px;min-height:44px;background:#fbfaf6d9}
-.touch.race.dug .p{background:#fbfaf69c;height:64px;bottom:34px}.touch.race.dug .p[data-k=n]{bottom:106px;height:44px}
-.touch.race footer{background:none;border:0;padding:3px 8px;font-size:11px;justify-content:flex-end;pointer-events:none}.touch.race footer a{pointer-events:auto;background:#fbfaf6b0;padding:0 4px;border-radius:4px}.touch.race #help{display:none}.touch.race #msg{font-size:30px;-webkit-text-stroke-width:6px;top:27%;padding:0 12px}
-body.touch.race.dzo .p[data-k=l],body.touch.race.dzo .p[data-k=r]{display:none}.p.on{background:#9fd6e8!important}
-.touch.race.dzo .p[data-k]{left:16px!important;right:auto!important;width:92px;background:#fbfaf6b8}.touch.race.dzo .p[data-k=d]{bottom:30px;height:76px;font-size:16px}.touch.race.dzo .p[data-k=u]{bottom:116px;height:92px;font-size:22px}.touch.race.dzo .p[data-k=n]{bottom:218px!important;height:46px!important;font-size:16px}
-body.touch.race.dzo.lost #reset{bottom:280px}
-@media(max-height:480px){.touch.race.dzo .p[data-k=d]{bottom:22px;height:66px}.touch.race.dzo .p[data-k=u]{bottom:96px;height:80px}.touch.race.dzo .p[data-k=n]{bottom:184px!important;height:44px!important}body.touch.race.dzo.lost #reset{bottom:34px}}
-@media(max-height:480px){#hint{bottom:12%}.touch.race #msg{top:20%}}
-footer{position:fixed;left:0;right:0;bottom:0;padding:5px 16px;background:var(--paper);border-top:2px solid var(--ink);font-size:13px;display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:space-between}
-a{color:inherit}
-@media(max-width:620px){h1,b{font-size:20px}#t{max-width:46vw}#msg{font-size:32px}.k{padding:6px 10px}#s{width:130px;bottom:58px}#m{bottom:58px}#m canvas{width:122px;height:90px}body{font-size:13px}}
+:root{color-scheme:light;--ink:#2b2a33;--paper:#fbfaf6;--red:#c9341f;--jezero:#9fd6e8;--so:#f7dd86;--trava:#bfdf9f;--noc:#25243a;--rub:max(clamp(20px,5vw,72px),calc(50vw - 620px))}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 18px/1.55 Inter,system-ui,sans-serif;overflow-wrap:break-word}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2{margin:0;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(64px,10vw,138px);line-height:.88}
+h2{font-size:clamp(34px,4.6vw,60px);line-height:1.02}
+p{margin:0;max-width:56ch}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:4px solid #1f7fa0;outline-offset:3px}
+
+.dugme{display:inline-flex;align-items:center;justify-content:center;min-height:62px;padding:12px 30px;background:var(--red);color:#fff;font:800 22px/1.1 Inter,system-ui,sans-serif;text-decoration:none;border:3px solid var(--ink);border-radius:16px 12px 18px 11px;box-shadow:4px 5px 0 var(--ink);cursor:pointer}
+.dugme:hover{background:#b32c19}.dugme:active{transform:translate(3px,4px);box-shadow:1px 1px 0 var(--ink)}
+
+.start{position:relative;min-height:min(100svh,980px);display:flex;align-items:flex-end;padding:var(--rub);overflow:hidden;background:#85868d;border-bottom:3px solid var(--ink)}
+.start video{position:absolute;inset:0 auto 0 0;width:128%;max-width:none;height:100%;object-fit:cover}
+.tabla{position:relative;width:min(600px,100%);background:var(--paper);border:3px solid var(--ink);border-radius:26px 18px 30px 16px;box-shadow:7px 8px 0 #2b2a3355;padding:clamp(22px,3vw,38px);display:grid;gap:20px;justify-items:start}
+.tabla p{font-size:clamp(18px,1.7vw,22px);line-height:1.4}
+.kod{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.kod label{font-weight:600}
+.kod input{width:112px;height:48px;border:2.5px solid var(--ink);border-radius:11px 8px 12px 8px;background:#fff;color:var(--ink);font:800 20px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-align:center;text-transform:uppercase}
+.kod button,.stani{height:48px;padding:0 18px;border:2.5px solid var(--ink);border-radius:9px 12px 8px 11px;background:#fff;color:var(--ink);font:600 17px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.kod button:hover,.stani:hover{background:var(--jezero)}
+.stani{position:absolute;right:var(--rub);top:24px}
+#nap{font-size:16px;background:var(--so);border:2px solid var(--ink);border-radius:10px;padding:8px 14px}[hidden]{display:none!important}
+
+.dio{padding:clamp(64px,9vw,132px) var(--rub)}
+.unutra{max-width:1240px;margin:auto;display:grid;gap:clamp(36px,6vw,92px);align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tekst{display:grid;gap:22px;justify-items:start}
+.ekran{border:3px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:8px 10px 0 #2b2a3338}
+.koraci{margin:0;padding:0;list-style:none;display:grid;gap:16px;counter-reset:k}
+.koraci li{counter-increment:k;display:grid;grid-template-columns:46px 1fr;gap:16px;align-items:center}
+.koraci li::before{content:counter(k);display:grid;place-items:center;width:46px;height:46px;background:var(--so);border:2.5px solid var(--ink);border-radius:13px 9px 14px 8px;font-weight:800;font-size:20px}
+
+.ludilo{background:var(--jezero);border-block:3px solid var(--ink)}
+.ludilo .unutra{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.telefoni{display:flex;justify-content:center;gap:clamp(14px,2.4vw,34px)}
+.telefoni img{width:min(46%,290px);border:3px solid var(--ink);border-radius:30px;box-shadow:7px 9px 0 #2b2a3340}
+.telefoni img+img{margin-top:64px}
+.moci{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px}
+.moci dt{font-weight:800}.moci dd{margin:0}
+
+.noc{position:relative;background:var(--noc);color:#fff;border-bottom:3px solid var(--ink)}
+.noc img{width:100%;height:min(82svh,820px);object-fit:cover;object-position:50% 60%}
+.noc .tekst{padding:clamp(40px,5vw,72px) var(--rub) clamp(56px,7vw,96px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(36px,6vw,92px)}
+
+.zbirka .unutra{grid-template-columns:minmax(0,.86fr) minmax(0,1fr);align-items:start}
+.zbirka .unutra{grid-template-rows:auto 1fr}.zbirka .unutra>.ekran{grid-column:2;grid-row:1/3}
+.garaza{display:grid;gap:22px}
+
+.kraj{background:var(--trava);border-top:3px solid var(--ink)}
+.kraj .tekst{max-width:1240px;margin:auto;gap:28px}
+footer{background:var(--ink);color:#fff;padding:28px var(--rub);display:flex;flex-wrap:wrap;gap:8px 32px;font-size:16px}
+footer a{padding:6px 0}
+
+@media(max-width:860px){
+ body{font-size:17px}
+ .start{display:block;padding:0;min-height:0;background:var(--paper)}
+ .start video{position:static;width:100%;height:min(58svh,520px);border-bottom:3px solid var(--ink)}
+ .tabla{width:auto;margin:-72px 16px 34px}
+ .tabla .dugme{width:100%}
+ .stani{right:16px;top:16px;height:44px;font-size:15px}
+ .unutra,.ludilo .unutra,.zbirka .unutra,.noc .tekst{grid-template-columns:minmax(0,1fr)}
+ .ludilo .tekst{order:-1}
+ .zbirka .unutra{grid-template-rows:none}.zbirka .unutra>.ekran{grid-column:auto;grid-row:auto}
+ .kod{gap:8px}.kod label{font-size:16px}.kod input{width:96px}.kod button{padding:0 15px}
+ .noc img{height:62svh}
+ .telefoni img+img{margin-top:36px}.telefoni img{border-radius:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
-<canvas id="c" role="img" aria-label="Crtani prikaz trke kroz centar Tuzle"></canvas>
-<div class="k" id="t"><h1>Vožnja</h1><span id="lvl"></span></div>
-<div class="k" id="v"><b id="time">0:00,0</b><br><span id="pos"></span><br><span id="best"></span></div>
-<div class="k" id="m"><canvas id="mm" width="380" height="280"></canvas></div>
-<div class="k" id="s"><b id="kmh">0</b> km/h <span id="gear"></span><br><span id="salt"></span><div id="n"><i></i></div></div>
-<button id="pause" aria-label="Pauza" hidden>&#10073;&#10073;</button>
-<div id="menu" role="dialog" aria-modal="true" aria-labelledby="mt" hidden><div id="box"></div></div>
-<div id="msg" role="status"></div>
-<div class="k" id="lm" role="status" hidden></div>
-<div class="k" id="hint"><button id="go">Vozi</button><button data-v="lud" class="lb">Ludilo</button><button data-v="mp" class="zj">Zajedno</button><button data-v="alb">Album</button><button data-v="lvl">Leveli</button><button data-v="gar">Garaža</button><button data-v="opt">Opcije</button><br><span id="tip">ili pritisni strelicu</span></div>
-<button class="p" data-k="l" style="left:14px" aria-label="Lijevo">&#9664;</button><button class="p" data-k="r" style="left:94px" aria-label="Desno">&#9654;</button><button class="p" data-k="d" style="right:94px;font-size:15px">Kočnica</button><button class="p" data-k="u" style="right:14px">GAS</button><button class="p" data-k="n" style="right:14px;bottom:142px;height:48px">Nitro</button><button class="p" id="reset">Vrati na stazu</button>
-<footer><span id="help">Demo: auto vozi sam dok ne kreneš.</span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></footer>
-<script src="mapa.js"></script>
-<script src="mapa-gornja.js"></script>
-<script src="igra.js"></script>
+<header class="start">
+ <video id="film" src="slike/voznja.mp4" poster="slike/voznja.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Snimak igre: osam auta s imenima igrača juri pored Panonskih jezera"></video>
+ <button class="stani" id="stani" type="button">Pokreni snimak</button>
+ <div class="tabla">
+  <h1>Vožnja</h1>
+  <p>Trke po pravim ulicama Tuzle. Pozovi ekipu u sobu i vozite zajedno, do 8 igrača.</p>
+  <a class="dugme" href="https://voznja.infinitycreative.agency/">Igraj besplatno</a>
+  <form class="kod" action="https://voznja.infinitycreative.agency/" method="get">
+   <label for="soba">Imaš kod sobe?</label>
+   <input id="soba" name="soba" maxlength="4" minlength="4" pattern="[A-Za-z]{4}" title="Kod ima 4 slova" required autocomplete="off" autocapitalize="characters" spellcheck="false">
+   <button>Uđi</button>
+  </form>
+  <p id="nap" hidden>Tvoja so i sličice s ove adrese su i dalje tu. <a href="igra.html">Nastavi gdje si stao/la</a></p>
+ </div>
+</header>
+<main>
+<section class="dio"><div class="unutra">
+ <div class="tekst">
+  <h2>Soba za cijelu ekipu</h2>
+  <p>Radi na telefonu i računaru. Nema instalacije ni prijave, dovoljno je ime.</p>
+  <ol class="koraci"><li>Klikni „Zajedno“ i napravi sobu.</li><li>Pošalji link ili kod od 4 slova.</li><li>Kad svi uđu, klikni „Kreni“.</li></ol>
+  <p>Bodovi se zbrajaju iz runde u rundu. U sobi su svi auti jednako jaki, pa pobjeđuje ko bolje vozi.</p>
+ </div>
+ <img class="ekran" src="slike/soba.webp" width="1320" height="1356" loading="lazy" alt="Soba s kodom i osam igrača, prije početka runde">
+</div></section>
+
+<section class="dio ludilo"><div class="unutra">
+ <div class="telefoni"><img src="slike/telefon-1.webp" width="780" height="1600" loading="lazy" alt="Ludilo na telefonu, s gasom i kočnicom lijevo i džojstikom desno"><img src="slike/telefon-2.webp" width="780" height="1600" loading="lazy" alt="Ludilo na telefonu, auti razbijaju sanduke i lubenice"></div>
+ <div class="tekst">
+  <h2>75 sekundi ludila</h2>
+  <p>Bez saobraćaja, samo rampe, nitro, lubenice i kutije s iznenađenjem. Svaki dan je nova staza, ista za sve.</p>
+  <dl class="moci"><dt>Raketa</dt><dd>gura te naprijed punom snagom</dd><dt>Div</dt><dd>porasteš i gaziš sve pred sobom</dd><dt>Ajvar</dt><dd>ostane na cesti za one iza tebe</dd><dt>Munja</dt><dd>smanji i uspori sve ostale</dd></dl>
+ </div>
+</div></section>
+
+<section class="noc">
+ <img src="slike/noc.webp" width="1949" height="987" loading="lazy" alt="Noćna trka ulicom Maršala Tita, s upaljenim farovima">
+ <div class="tekst"><h2>Tvoje ulice, nacrtane po pravoj mapi</h2><p>Deset levela vodi te od Panonskih jezera do Gornje Tuzle, po danu, kiši i noći. Tu su trke, ispadanje i dostava ćevapa, a u slobodnoj vožnji traži skrivene ćevape i koze.</p></div>
+</section>
+
+<section class="dio zbirka"><div class="unutra">
+ <div class="tekst">
+  <h2>Skupi cijelu Tuzlu u album</h2>
+  <p>Svaki dan možeš osvojiti novu sličicu poznatog mjesta, s kratkom pričom o njemu. Ima ih 18.</p>
+ </div>
+ <img class="ekran" src="slike/album.webp" width="1320" height="1816" loading="lazy" alt="Album sa sličicama Panonskih jezera, Solnog trga, Kapije i drugih mjesta">
+ <div class="garaza"><img class="ekran" src="slike/garaza.webp" width="1320" height="1332" loading="lazy" alt="Garaža s autima, nadogradnjama i bojama"><p>Za so koju zaradiš kupuješ Fiću, Stojadina i Mečku, jači motor i bolje gume.</p></div>
+</div></section>
+
+<section class="dio kraj"><div class="tekst"><h2>Ko je najbrži u ekipi?</h2><p>Napravi sobu i pošalji im kod.</p><a class="dugme" href="https://voznja.infinitycreative.agency/">Igraj besplatno</a></div></section>
+</main>
+<footer><a href="https://voznja.infinitycreative.agency/">voznja.infinitycreative.agency</a><a href="https://github.com/ermin1990/tuzla-drift">Kod na GitHubu</a><a href="https://www.openstreetmap.org/copyright">Mapa: © OpenStreetMap contributors</a></footer>
+<script>
+const f=document.getElementById('film'),d=document.getElementById('stani'),t=()=>d.textContent=f.paused?'Pokreni snimak':'Zaustavi snimak';
+f.onplay=f.onpause=t;d.onclick=()=>f.paused?f.play():f.pause();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)f.play().catch(t);
+try{const s=JSON.parse(localStorage['td-save']||'null');if(s&&(s.salt>0||(s.alb||[]).length))document.getElementById('nap').hidden=false}catch{}
+</script>
 </body></html>

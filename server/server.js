@@ -8,9 +8,9 @@ const MAX=8,SOBA=300,PO_IP=40,LUD=75,BODOVI=[10,7,5,4,3,2,1,1],BOJE=['#e2402f','
 const BRZO=+process.env.BRZO||1; // samo za testove: skraćuje čekanja
 
 /* ---------- fajlovi igre ---------- */
-const TIP={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8'},F={};
-for(const f of['index.html','igra.js','mapa.js','mapa-gornja.js']){const b=fs.readFileSync(path.join(ROOT,f));F['/'+f]={b,z:zlib.gzipSync(b),e:'"'+crypto.createHash('sha1').update(b).digest('hex').slice(0,16)+'"',t:TIP[f.split('.').pop()]}}
-F['/']=F['/index.html'];
+const TIP={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',jpg:'image/jpeg',svg:'image/svg+xml'},F={};
+for(const f of['igra.html','igra.js','mapa.js','mapa-gornja.js','slike/podijeli.jpg','slike/ikona.svg']){const b=fs.readFileSync(path.join(ROOT,f));F['/'+f]={b,z:zlib.gzipSync(b),e:'"'+crypto.createHash('sha1').update(b).digest('hex').slice(0,16)+'"',t:TIP[f.split('.').pop()]}}
+F['/']=F['/index.html']=F['/igra.html']; // index.html u repou je naslovna za GitHub
 const web=http.createServer((q,r)=>{const p=q.url.split('?')[0];if(p==='/zdravo'){r.writeHead(200,{'content-type':'application/json'});return r.end(JSON.stringify({ok:true,soba:sobe.size,igraca:wss.clients.size}))}
   const f=F[p];if(!f||(q.method!=='GET'&&q.method!=='HEAD')){r.writeHead(f?405:404,{'content-type':'text/plain; charset=utf-8'});return r.end('Nema toga ovdje.')}
   const h={'content-type':f.t,etag:f.e,'cache-control':'no-cache',vary:'accept-encoding','x-content-type-options':'nosniff'};
