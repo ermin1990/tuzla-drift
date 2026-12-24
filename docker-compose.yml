@@ -1,0 +1,12 @@
+services:
+  tuzla-drift:
+    build: .
+    container_name: tuzla-drift
+    restart: unless-stopped
+    ports: ["127.0.0.1:${TUZLA_PORT:-8090}:8090"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    cpus: 1
+    logging: {driver: json-file, options: {max-size: 5m, max-file: "2"}}

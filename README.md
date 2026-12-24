@@ -6,6 +6,7 @@ Trkačka igra u pregledniku na stvarnim ulicama Tuzle i Gornje Tuzle, u nacrtano
 
 - 10 levela na dvije mape: trke, ispadanje i dostava ćevapa
 - **Ludilo**: 75 sekundi bez drugih auta, s raketama, rampama, moćima i nagradama. Svaki dan je nova staza, ista za sve, a važi samo prvi pokušaj
+- **Zajedno**: do 8 igrača u sobi s kodom, Ludilo ili trka, bodovi kroz runde
 - **Album**: 18 sličica poznatih mjesta s kratkom pričom o svakom
 - slobodna vožnja sa skrivenim ćevapima i kozama, te duh tvog najboljeg kruga
 - obavezne kontrolne tačke, garaža, nadogradnje, kiša i noć
@@ -32,11 +33,18 @@ Nema instalacije ni builda:
 python3 -m http.server 8642
 ```
 
-Zatim otvori http://localhost:8642.
+Zatim otvori http://localhost:8642. Za igru zajedno treba server, koji servira i samu igru:
+
+```bash
+cd server && npm install && node server.js
+```
+
+Zatim otvori http://localhost:8090. Postavke (varijable okruženja): `PORT`, `HOST`, `PROXY=1` iza reverse proxyja, `ORIGIN` za druge adrese s kojih se smije spojiti. Uz `docker compose up -d --build` radi u kontejneru na `127.0.0.1:8090`. Proxy treba propustiti WebSocket na `/ws`. Provjera: `npm test`.
 
 ## Fajlovi
 
 - `igra.js`: cijela igra (Canvas 2D, bez biblioteka)
+- `server/`: server za igru zajedno (Node, `ws`)
 - `mapa.js`, `mapa-gornja.js`: podaci mapa
 - `skica.html`: prva skica igre
 - `test-*.js`: pomoćni testovi za konzolu preglednika
