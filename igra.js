@@ -204,12 +204,12 @@ function props(){ci=1;missed=false;cn=LVL.mode==='dost'?8:max(5,Math.round(LEN/2
 const skid=[],puffs=[];
 const puff=(x,y,r)=>{puffs.push({x,y,r,t:0,dx:J(2),dy:J(2)});if(puffs.length>90)puffs.shift()};
 const say=(t,d=2)=>{msg=t;msgT=d};
-const rank=()=>1+field.filter(c=>c.tot>me.tot).length;let pos=6,posT=0,total=0,paused=false,camA=0;
+const rank=()=>1+field.filter(c=>c.tot>me.tot).length;let pos=6,posT=0,total=0,paused=false,camA=0,camV=0;
 let gi=0,left=0,view=null,res=null;
-function reset(s){props();Object.assign(me,stats(sv.car),{c:sv.col,o:-3});wet=sky()==='kisa'?.92:1;field=LVL.mode==='dost'?[me]:[...cars];all=opt.traf?[...field,...civ]:field;gi=0;left=LVL.mode==='dost'?gates[0].t+(LVL.sky==='kisa'?14:7):LVL.mode==='elim'?32:0;for(const c of cars){const s0=c===me&&LVL.mode!=='race'?-8:c===cars[1]&&LVL.mode==='elim'?-53:c.s0;place(c,s0,clamp(c.o,-LVL.lc+.8,LVL.lc-.8));c.tot=s0;c.nitro=.5;c.off=0}civ.forEach((c,i)=>{c.tot=0;c.off=0;c.nitro=0;c.s=-999;place(c,me.s+130+i*42,clamp(c.o,-LVL.lc+.3,LVL.lc-.3))});pos=6;posT=total=0;camA=me.a;paused=false;state=s;time=lapT=got=0;lap=1;skid.length=0;for(const x of salt)x.t=0;cam=null}
+function reset(s){props();Object.assign(me,stats(sv.car),{c:sv.col,o:-3});wet=sky()==='kisa'?.92:1;field=LVL.mode==='dost'?[me]:[...cars];all=opt.traf?[...field,...civ]:field;gi=0;left=LVL.mode==='dost'?gates[0].t+(LVL.sky==='kisa'?14:7):LVL.mode==='elim'?32:0;for(const c of cars){const s0=c===me&&LVL.mode!=='race'?-8:c===cars[1]&&LVL.mode==='elim'?-53:c.s0;place(c,s0,clamp(c.o,-LVL.lc+.8,LVL.lc-.8));c.tot=s0;c.nitro=.5;c.off=0}civ.forEach((c,i)=>{c.tot=0;c.off=0;c.nitro=0;c.s=-999;place(c,me.s+130+i*42,clamp(c.o,-LVL.lc+.3,LVL.lc-.3))});pos=6;posT=total=0;camA=me.a;camV=0;paused=false;state=s;time=lapT=got=0;lap=1;skid.length=0;for(const x of salt)x.t=0;cam=null}
 function start(){clearTouch();reset('count');cd=3;lastB=4;audio();show(null);$('hint').hidden=true;$('pause').hidden=false;$('help').textContent=touch?tipT():'Strelice ili WASD, razmak ručna, Shift nitro, R na stazu, P pauza, Z zoom'}
 let lastB=4;
-const touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&innerWidth<900;if(touch)document.body.classList.add('touch');
+const touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&innerWidth<900;if(touch){document.body.classList.add('touch');if(!load('td-cam')){opt.cam='rot';store('td-cam',1);store('td-opt2',opt)}} // telefon: jednom prebaci na kameru koja prati auto
 const MAPK={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'h',ShiftLeft:'n',ShiftRight:'n'};
 const back=()=>{const t=ci===1?me.tot:max(me.tot-4,cpAt(ci-1));place(me,t,0);me.tot=t};
 const press=k=>{if(paused||!$('menu').hidden)return;if(state==='demo')start();audio();key[k]=1};
@@ -261,7 +261,7 @@ function size(){D=min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width
 function step(dt){msgT-=dt;
   if(state==='count'){const o=Math.ceil(cd);if(o!==lastB){lastB=o;beep(440)}cd-=dt;say(String(max(1,o)),.2);if(cd<=0){state='race';say('Kreni!',1);beep(880,.4)}}
   else{time+=dt;lapT+=dt;me.fine=opt.drive==='fino'||state!=='race';if(state==='race')total+=dt;for(const c of all)if(c!==me||state!=='race')ai(c,dt);
-    if(state==='race'){const n=me.in,t=(key.r?1:0)-(key.l?1:0);if(touch&&opt.kom!=='dug'&&!key.l&&!key.r&&!key.h&&(opt.kom==='dzo'||!key.u&&!key.d))touchIn(n,dt);else{n.st+=clamp(t-n.st,-dt*(t?8:12),dt*(t?8:12));n.th=key.u?1:0;n.br=key.d?1:0;n.hb=key.h?1:0;n.nos=key.n&&key.u&&me.nitro>0?1:0;if(n.nos)me.nitro=max(0,me.nitro-dt*.28/me.nz)}stuckT=abs(me.u)<1.2&&total>3?stuckT+dt:0}
+    if(state==='race'){const n=me.in,t=(key.r?1:0)-(key.l?1:0);if(touch&&opt.kom!=='dug'&&!key.l&&!key.r&&!key.h&&(opt.kom==='dzo'||!key.u&&!key.d))touchIn(n,dt);else{n.st+=clamp(t-n.st,-dt*(t?8:12),dt*(t?8:12));n.th=key.u?1:0;n.br=key.d?1:0;n.hb=key.h?1:0;n.nos=key.n&&key.u&&me.nitro>0?1:0;if(n.nos)me.nitro=max(0,me.nitro-dt*.28/me.nz)}stuckT=abs(me.u)<1.2&&total>3?stuckT+dt:0;if(stuckT>.3&&n.th&&abs(n.st)>.3){me.a+=n.st*1.7*dt;me.x-=cos(me.a)*.8*dt;me.y-=sin(me.a)*.8*dt} /* nos u ivičnjaku: gas i skretanje ga otkače */}
     for(const c of all){c.road=onRoad(c.x,c.y);c.pad-=dt;c.draft=0;if(!c.civ){for(const p of pads)if(hypot(p.x-c.x,p.y-c.y)<4&&c.pad<=0){c.pad=1.1;if(c===me){say('Ubrzanje!',.8);beep(660,.25)}}
       for(const q of all)if(q!==c&&q.dir>0&&c.u>14){const X=q.x-c.x,Y=q.y-c.y,f=X*cos(c.a)+Y*sin(c.a),l=-X*sin(c.a)+Y*cos(c.a);if(f>4&&f<24&&abs(l)<2.4)c.draft=1}}}
     if(me.draft)me.nitro=min(1,me.nitro+dt*.09);
@@ -276,9 +276,11 @@ function step(dt){msgT-=dt;
       if(sk&&c.lp){for(let i=0;i<2;i++)skid.push([...c.lp[i],...P[i],c.road]);if(rnd()<.35)puff(...P[rnd()*2|0],c.road?.9:.7)}c.lp=sk?P:null;c.hit*=1-dt*4}
     while(skid.length>900)skid.shift();if(me.hit>.35&&shake<.1)beep(90,.25,.3);shake=me.hit}
   for(const p of puffs){p.t+=dt;p.x+=p.dx*dt;p.y+=p.dy*dt}while(puffs[0]?.t>1.1)puffs.shift();
-  const k=min(1,dt*10),q=min(1,dt*3.8),[VX,VY]=wv(me),lk=opt.cam==='sj'?.62/Math.sqrt(ZM[opt.zoom]):0,kl=min(1,dt*2.2);if(!cam)look=[0,0];look[0]+=(VX*lk-look[0])*kl;look[1]+=(VY*lk-look[1])*kl;
+  const k=min(1,dt*(opt.cam==='rot'?5:10)),q=min(1,dt*3.8),[VX,VY]=wv(me),lk=opt.cam==='sj'?.62/Math.sqrt(ZM[opt.zoom]):0,kl=min(1,dt*2.2);if(!cam)look=[0,0];look[0]+=(VX*lk-look[0])*kl;look[1]+=(VY*lk-look[1])*kl;
   car0=car0&&cam?[car0[0]+(me.x-car0[0])*k,car0[1]+(me.y-car0[1])*k]:[me.x,me.y];cam=[car0[0]+look[0],car0[1]+look[1]];
-  camA+=turn(camA,opt.cam==='rot'?me.a+clamp(me.r*.12,-.2,.2):-PI/2)*q;zoom+=((1.06-min(.3,abs(me.u)*.0085))-zoom)*min(1,dt*1.6)}
+  if(opt.cam==='rot'){ // opruga: mali otklon jedva pomjera kameru, veći je povuče mekano
+    const e=turn(camA,me.a),t=clamp(abs(e)/.7,0,1),w=(.9+2.7*t*t*(3-2*t))*clamp(abs(me.u)/5,.25,1);camV+=(w*w*e-2*w*camV)*dt;camA+=camV*dt}
+  else{camV=0;camA+=turn(camA,-PI/2)*q}zoom+=((1.06-min(.3,abs(me.u)*.0085))-zoom)*min(1,dt*1.6)}
 function finish(){clearTouch();const m=LVL.mode,o=[...field].sort((a,b)=>b.tot-a.tot);let p=o.indexOf(me)+1,ok,t,d;state='end';me.o=2;
   if(m==='dost'){ok=gi>7;p=ok?(left>12?1:left>5?2:3):6;t=ok?'Svi ćevapi su dostavljeni':'Ćevapi su se ohladili';d=ok?`Ostalo ti je ${left.toFixed(1).replace('.',',')} s`:`Dostavljeno ${gi} od 8`}
   else{ok=p<4;t=p+'. mjesto';d=`Vrijeme ${fmt(total)}`+(best&&m==='race'?`, najbolji krug ${fmt(best)}`:'')}
@@ -326,7 +328,7 @@ function drawB(o,cx,cy){const up=tilt?(p,h)=>[p[0]+TU[0]*h*HS,p[1]+TU[1]*h*HS]:(
 const bb=(x,y)=>{g.translate(x,y);g.rotate(camA+PI/2);g.scale(1,1/K)}; // uspravno prema gledaocu
 const upright=a=>cos(a-camA-PI/2)<0?a+PI:a;
 const lights=document.createElement('canvas'),lg=lights.getContext('2d');
-function draw(dt){if(!cam)return;tilt=opt.view==='kos';K=TK();const rot=opt.cam==='rot',Z=clamp(min(W/135,H/105),6.2,9)*zoom*ZM[opt.zoom],ay=rot?.7:.5,A=camA+PI/2,ca=cos(A),sa=sin(A),
+function draw(dt){if(!cam)return;tilt=opt.view==='kos';K=TK();const rot=opt.cam==='rot',Z=clamp(min(W/135,H/105),6.2,9)*zoom*ZM[opt.zoom],ay=rot?(touch?.6:.7):.5,A=camA+PI/2,ca=cos(A),sa=sin(A),
     px=cam[0]+J(shake*1.2),py=cam[1]+J(shake*1.2),un=(X,Y)=>{const u=(X-W/2)/Z,v=(Y-H*ay)/Z/K;return[px+u*ca-v*sa,py+u*sa+v*ca]},[cx,cy]=un(W/2,H*.5),[x0,y0,x1,y1]=box([un(0,0),un(W,0),un(0,H+(tilt?22*Z*K:0)),un(W,H+(tilt?22*Z*K:0))]),rad=hypot(W,H/K)/2/Z;TU=[sa,-ca];
   const view=c=>{c.translate(W/2,H*ay);c.scale(Z,Z*K);c.rotate(-A);c.translate(-px,-py)};
   g.setTransform(D,0,0,D,0,0);g.fillStyle=MAPS[LVL.map].bg;g.fillRect(0,0,W,H);view(g);g.lineJoin=g.lineCap='round';
