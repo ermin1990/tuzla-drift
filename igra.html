@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 :root{color-scheme:light;--bg:#0f2a35;--pov:#1a3d4b;--pov2:#28566a;--crta:#2d5363;--txt:#f1f6f7;--tih:#a9c1ca;--crv:#cf351e;--zlato:#f2c14e;--nitro:#5cc4e3;--ploca:#0f2a35e8;--naslov:Archivo,system-ui,sans-serif}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:500 15px/1.4 Archivo,system-ui,sans-serif}
-canvas{display:block}#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{display:block}#c3{position:fixed;inset:0;width:100%;height:100%}#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 [hidden]{display:none!important}button:focus-visible{outline:2px solid #7fd0e6;outline-offset:3px}a{color:inherit}
 /* ---------- prikaz u trci: iste ploče, boje i slova kao meni ---------- */
 .k{position:fixed;background:var(--ploca);border-radius:10px;padding:10px 16px}
@@ -110,9 +110,9 @@ body.home footer{left:auto;right:14px;bottom:12px;border-radius:6px;padding:4px 
 .izbor{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:start}
 .lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#box .lv button{text-align:left;padding:14px;display:flex;flex-direction:column;gap:4px}.lv svg{width:100%;height:78px}.lv path{fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round}
 .lv em{font-style:normal;margin-top:auto;padding-top:6px;font-size:17px;letter-spacing:2px;color:var(--zlato)}#box .lv [aria-pressed=true] em{color:#8a5a00}#box .lv :disabled em{color:inherit}
-#box .lv .fr{grid-column:1/-1}.det .nacrt{height:230px;margin-bottom:18px}#box .det p{margin:6px 0 16px}
+#box .lv .fr{grid-column:1/-1}@media(min-width:861px) and (min-height:481px){.lv.izz{grid-template-columns:repeat(2,minmax(0,1fr))}}#box .det .uslov{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:650;color:var(--zlato)}.det .nacrt{height:230px;margin-bottom:18px}#box .det p{margin:6px 0 16px}
 /* garaža, postavke, album */
-#gc{display:block;width:100%;height:auto;border-radius:12px}.gar{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:start}
+#gc{display:block;width:100%;height:auto;border-radius:12px}#gc.gc3{height:auto;aspect-ratio:64/40;cursor:grab;touch-action:pan-y;background:#10191f}#gc.gc3:active{cursor:grabbing}.cars img{display:block;width:100%;height:auto;aspect-ratio:2;object-fit:cover;border-radius:6px;margin-bottom:6px;background:#10191f}.gar{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:start}
 .cars,.up{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.up{margin:18px 0}#box .cars button,#box .up button{padding:9px 8px}
 .bar{display:flex;align-items:center;gap:12px;margin:10px 0}.bar span{width:76px;color:var(--tih)}.bar i{flex:1;height:6px;border-radius:3px;overflow:hidden;background:var(--pov2)}.bar u{display:block;height:100%;background:var(--txt)}
 .col{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}#box .col button{padding:0}#box .col [aria-pressed=true]{outline:2px solid var(--txt);outline-offset:3px}
@@ -156,7 +156,9 @@ body.home footer{left:auto;right:14px;bottom:12px;border-radius:6px;padding:4px 
 @media(max-height:480px) and (orientation:landscape){.izbor{grid-template-columns:1fr 1fr}#menu.home{width:62vw;background:linear-gradient(90deg,var(--bg) 72%,#0f2a3500)}body.home #c{transform:translateX(24vw)}
  .home #box{width:min(340px,44vw);padding:8px 0}.home #box h1{font-size:30px;margin-bottom:6px}#box .znak{min-height:40px;padding:4px 12px}#box .znak strong{font-size:16px}#box .znak small{font-size:12px}.glavni{margin-bottom:6px}.alati{padding-top:8px;gap:6px}#box .alati button{min-height:40px;padding:5px}.home #box .stanje{margin-top:5px;font-size:12px}body.home footer{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.kar{animation:none}}
-</style></head><body class="home">
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body class="home">
+<canvas id="c3" aria-hidden="true" hidden></canvas>
 <canvas id="c" role="img" aria-label="Crtani prikaz trke kroz centar Tuzle"></canvas>
 <div class="k" id="t"><b id="lvl"></b></div>
 <div class="k" id="v"><b id="time">0:00,0</b><br><span id="pos"></span><br><span id="best"></span></div>
@@ -172,6 +174,9 @@ body.home footer{left:auto;right:14px;bottom:12px;border-radius:6px;padding:4px 
 <footer><span id="help"></span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></footer>
 <script src="ukljuceno.js"></script>
 <script src="mapa.js"></script>
+<script src="mapa-rub.js"></script>
 <script src="mapa-gornja.js"></script>
+<script src="mapa-zgrade.js"></script>
+<script src="mapa-teren.js"></script>
 <script src="igra.js"></script>
 </body></html>

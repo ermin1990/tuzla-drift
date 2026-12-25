@@ -12,7 +12,7 @@ if(!NUDI.length)throw Error('ukljuceno.js: bar jedna igra pod Zajedno mora biti 
 
 /* ---------- fajlovi igre ---------- */
 const TIP={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',jpg:'image/jpeg',svg:'image/svg+xml',png:'image/png'},F={};
-for(const f of['igra.html','igra.js','ukljuceno.js','mapa.js','mapa-gornja.js','slike/podijeli.jpg','slike/ikona.svg','slike/reklame/tuzlanski.png','slike/reklame/m-cer.svg']){const b=fs.readFileSync(path.join(ROOT,f));F['/'+f]={b,z:zlib.gzipSync(b),e:'"'+crypto.createHash('sha1').update(b).digest('hex').slice(0,16)+'"',t:TIP[f.split('.').pop()]}}
+for(const f of['igra.html','igra.js','igra3d.js','ukljuceno.js','mapa.js','mapa-rub.js','mapa-gornja.js','mapa-zgrade.js','mapa-teren.js','slike/podijeli.jpg','slike/ikona.svg','slike/reklame/tuzlanski.png','slike/reklame/m-cer.svg']){const b=fs.readFileSync(path.join(ROOT,f));F['/'+f]={b,z:zlib.gzipSync(b),e:'"'+crypto.createHash('sha1').update(b).digest('hex').slice(0,16)+'"',t:TIP[f.split('.').pop()]}}
 F['/']=F['/index.html']=F['/igra.html']; // index.html u repou je naslovna za GitHub
 const web=http.createServer((q,r)=>{const p=q.url.split('?')[0];if(p==='/zdravo'){r.writeHead(200,{'content-type':'application/json'});return r.end(JSON.stringify({ok:true,soba:sobe.size,igraca:wss.clients.size}))}
   const f=F[p];if(!f||(q.method!=='GET'&&q.method!=='HEAD')){r.writeHead(f?405:404,{'content-type':'text/plain; charset=utf-8'});return r.end('Nema toga ovdje.')}

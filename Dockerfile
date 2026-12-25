@@ -3,7 +3,7 @@ WORKDIR /app/server
 COPY server/package*.json ./
 RUN npm ci --omit=dev --no-fund --no-audit
 COPY server/server.js ./
-COPY igra.html igra.js ukljuceno.js mapa.js mapa-gornja.js /app/
+COPY igra.html igra.js igra3d.js ukljuceno.js mapa.js mapa-rub.js mapa-gornja.js mapa-zgrade.js mapa-teren.js /app/
 COPY slike/podijeli.jpg slike/ikona.svg /app/slike/
 COPY slike/reklame /app/slike/reklame/
 ENV HOST=0.0.0.0 PORT=8090 PROXY=1
