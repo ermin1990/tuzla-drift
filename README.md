@@ -1,6 +1,6 @@
 # Vožnja
 
-Trkačka igra u pregledniku na stvarnim ulicama Tuzle i Gornje Tuzle, u nacrtanom stilu.
+Demo verzija. Trkačka igra u pregledniku na stvarnim ulicama Tuzle i Gornje Tuzle, u nacrtanom stilu.
 
 [![Osam auta juri pored Panonskih jezera](slike/podijeli.jpg)](https://voznja.infinitycreative.agency)
 
@@ -18,9 +18,9 @@ Napravi sobu, pošalji kod i vozite zajedno. Radi na telefonu i računaru, bez i
 
 - 10 levela na dvije mape: vožnja na vrijeme i dostava ćevapa, po širokim i praznim ulicama
 - **Protivnici i saobraćaj** su isključeni dok ih ne dodaš: 1, 3 ili 5 protivnika za trke i ispadanje
-- **Poligon**: zadnji ostaje. Udarci troše energiju, krug se sužava, a protivnika biraš sam/a ili igraš s ekipom
+- **Poligon** (trenutno isključen): zadnji ostaje. Udarci troše energiju, krug se sužava
 - **Ludilo**: 75 sekundi bez drugih auta, s raketama, rampama, moćima i nagradama. Svaki dan je nova staza, ista za sve, a važi samo prvi pokušaj
-- **Zajedno**: do 8 igrača u sobi s kodom, Ludilo, trka ili poligon, bodovi kroz runde
+- **Zajedno**: do 8 igrača u sobi s kodom, za početak na pisti aerodroma: prepreke, ubrzanja, rampe i predmeti koje bacaš na druge, bodovi kroz runde
 - **Album**: 18 sličica poznatih mjesta s kratkom pričom o svakom
 - slobodna vožnja sa skrivenim ćevapima i kozama, te duh tvog najboljeg kruga
 - obavezne kontrolne tačke, garaža, nadogradnje, kiša i noć
@@ -39,7 +39,9 @@ Napravi sobu, pošalji kod i vozite zajedno. Radi na telefonu i računaru, bez i
 
 Na telefonu su lijevo nitro, gas i kočnica, a desno džojstik za skretanje. Kamera prati auto pod 45°, a drugi pogledi i komande su u Postavkama.
 
-Početni meni je odvojen od igre: Trke (mapa, pa level i postavke te trke), Ludilo, Poligon, Zajedno, Garaža, Album i Postavke. Strelice i Enter rade i u meniju, a Esc vraća nazad.
+Početni meni je odvojen od igre: Trke (mapa, pa level i postavke te trke), Ludilo, Zajedno, Garaža, Album, Postavke i O igri. Na aerodromu razmak baca predmet.
+
+Šta se nudi u igri mijenja se u `ukljuceno.js` (1 uključeno, 0 isključeno). Vrijedi i za igru i za server; server treba ponovo pokrenuti. Strelice i Enter rade i u meniju, a Esc vraća nazad.
 
 ## Pokretanje lokalno
 
@@ -63,6 +65,8 @@ Zatim otvori http://localhost:8090. Postavke (varijable okruženja): `PORT`, `HO
 - `igra.html`: stranica igre (server je daje na `/`)
 - `slike/`: slike i snimak za naslovnu
 - `igra.js`: cijela igra (Canvas 2D, bez biblioteka)
+- `ukljuceno.js`: šta je trenutno uključeno u igri
+- `slike/reklame/`: logoi na bilbordima uz stazu. Nova reklama: dodaj sliku, red u `REKLAME` u `igra.js` i putanju u `server/server.js`
 - `server/`: server za igru zajedno (Node, `ws`)
 - `mapa.js`, `mapa-gornja.js`: podaci mapa
 - `skica.html`: prva skica igre
