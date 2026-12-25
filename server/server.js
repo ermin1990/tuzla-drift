@@ -4,7 +4,7 @@ const http=require('http'),fs=require('fs'),path=require('path'),zlib=require('z
 const {WebSocketServer}=require('ws');
 const PORT=+process.env.PORT||8090,HOST=process.env.HOST||'127.0.0.1',ROOT=process.env.IGRA||path.join(__dirname,'..'),PROXY=process.env.PROXY==='1';
 const ORIGIN=new Set((process.env.ORIGIN||'https://ermin1990.github.io').split(',').map(s=>s.trim()).filter(Boolean));
-const MAX=8,SOBA=300,PO_IP=40,LUD=75,BODOVI=[10,7,5,4,3,2,1,1],BOJE=['#e2402f','#3f8fd0','#f2c230','#4fae5a','#9b62c4','#ee8a2e','#ee7fa4','#f6f3ea'];
+const MAX=8,SOBA=300,PO_IP=40,LUD=75,POL=130,BODOVI=[10,7,5,4,3,2,1,1],BOJE=['#e2402f','#3f8fd0','#f2c230','#4fae5a','#9b62c4','#ee8a2e','#ee7fa4','#f6f3ea'];
 const BRZO=+process.env.BRZO||1; // samo za testove: skraćuje čekanja
 
 /* ---------- fajlovi igre ---------- */
@@ -32,16 +32,16 @@ function dodaj(s,ws,m){let id=1;while([...s.ig.values()].some(p=>p.id===id))id++
 function izbaci(s,p){clearTimeout(p.gasi);s.ig.delete(p.id);if(p.ws){p.ws.p=p.ws.s=null;p.ws=null}
   if(!s.ig.size){ugasi(s);return}if(s.dom===p.id)s.dom=([...s.ig.values()].find(q=>q.ws)||[...s.ig.values()][0]).id;svima(s,{t:'otisao',id:p.id,ime:p.ime});provjeri(s);stanje(s)}
 function ugasi(s){if(s.trka){clearInterval(s.trka.puls);clearTimeout(s.trka.rok)}sobe.delete(s.kod)}
-function kreni(s){if(s.trka)return;const v=[...s.ig.values()].filter(p=>p.ws);if(!v.length)return;
+function kreni(s){if(s.trka)return;const v=[...s.ig.values()].filter(p=>p.ws);if(!v.length||s.mod==='pol'&&v.length<2)return; // poligon nema smisla bez protivnika
   // zadnji iz prošle runde kreće prvi
   v.sort((a,b)=>a.bod-b.bod||a.id-b.id);for(const p of s.ig.values()){p.d=null;p.gotov=null;p.poslan=0}
-  const za=3500,seme=crypto.randomInt(1,2**31-1);s.trka={red:v.map(p=>p.id),t0:sada()+za,puls:setInterval(()=>puls(s),66),rok:setTimeout(()=>kraj(s),((s.mod==='lud'?LUD+5:600)*1000+za)/BRZO)};
+  const za=3500,seme=crypto.randomInt(1,2**31-1);s.trka={red:v.map(p=>p.id),t0:sada()+za,puls:setInterval(()=>puls(s),66),rok:setTimeout(()=>kraj(s),((s.mod==='lud'?LUD+5:s.mod==='pol'?POL:600)*1000+za)/BRZO)};
   svima(s,{t:'start',seme,mod:s.mod,staza:s.staza,krug:s.krug,red:s.trka.red,za});stanje(s)}
 function puls(s){const l=[];for(const p of s.ig.values())if(p.d&&p.td>p.poslan){l.push([p.id,p.td,...p.d]);p.poslan=p.td}if(l.length)svima(s,{t:'s',l})}
-function provjeri(s){if(!s.trka)return;const v=[...s.ig.values()].filter(p=>s.trka.red.includes(p.id)&&p.ws);if(v.every(p=>p.gotov))kraj(s)}
+function provjeri(s){if(!s.trka)return;const v=[...s.ig.values()].filter(p=>s.trka.red.includes(p.id)&&p.ws);if(v.every(p=>p.gotov)||s.mod==='pol'&&v.filter(p=>!p.gotov).length<2)kraj(s)}
 function kraj(s){const T=s.trka;if(!T)return;clearInterval(T.puls);clearTimeout(T.rok);s.trka=null;
   const r=[...s.ig.values()].filter(p=>T.red.includes(p.id)).map(p=>({p,m:p.gotov?.m??Math.max(0,Math.round(p.d?.[7]||0)),v:p.gotov?.v||0,b:p.gotov?.b||0}));
-  r.sort(s.mod==='lud'?(a,b)=>b.m-a.m||b.b-a.b:(a,b)=>(a.v||1e9)-(b.v||1e9)||b.m-a.m);
+  r.sort(s.mod==='pol'?(a,b)=>(b.v||1e9)-(a.v||1e9)||b.m-a.m:s.mod==='lud'?(a,b)=>b.m-a.m||b.b-a.b:(a,b)=>(a.v||1e9)-(b.v||1e9)||b.m-a.m);
   r.forEach((x,i)=>{x.plus=r.length>1?BODOVI[i]||1:0;x.p.bod+=x.plus});svima(s,{t:'kraj',mod:s.mod,r:r.map(({p,m,v,b,plus})=>({id:p.id,ime:p.ime,c:p.c,m,v,b,plus}))});for(const p of s.ig.values())p.gotov=null;stanje(s)}
 
 const PORUKE={
@@ -49,11 +49,12 @@ const PORUKE={
   udji(ws,m){if(ws.s)return;const k=String(m.kod||'').toUpperCase().slice(0,4),s=sobe.get(k);if(!s)return greska(ws,'Nema sobe s tim kodom.');
     if(m.kljuc){const p=[...s.ig.values()].find(p=>p.kljuc===m.kljuc);if(p){clearTimeout(p.gasi);if(p.ws&&p.ws!==ws){p.ws.p=p.ws.s=null;p.ws.close(4001)}p.ws=ws;ws.p=p;ws.s=s;salji(p,{t:'ti',id:p.id,kljuc:p.kljuc,kod:s.kod});return stanje(s)}}
     if(s.ig.size>=MAX)return greska(ws,'Soba je puna.');dodaj(s,ws,m)},
-  postavi(ws,m){const s=ws.s;if(!s||s.trka||s.dom!==ws.p.id)return;if(m.mod==='lud'||m.mod==='trka')s.mod=m.mod;if(Number.isInteger(m.staza))s.staza=br(m.staza,-1,30);if(Number.isInteger(m.krug))s.krug=br(m.krug,1,3);stanje(s)},
+  postavi(ws,m){const s=ws.s;if(!s||s.trka||s.dom!==ws.p.id)return;if(m.mod==='lud'||m.mod==='trka'||m.mod==='pol')s.mod=m.mod;if(Number.isInteger(m.staza))s.staza=br(m.staza,-1,30);if(Number.isInteger(m.krug))s.krug=br(m.krug,1,3);stanje(s)},
   kreni(ws){if(ws.s&&ws.s.dom===ws.p.id)kreni(ws.s)},
   p(ws,m){const s=ws.s,p=ws.p;if(!s?.trka||!s.trka.red.includes(p.id)||!Array.isArray(m.d)||m.d.length!==8||!m.d.every(v=>typeof v==='number'&&Math.abs(v)<1e5))return;p.d=m.d;p.td=sada()},
   f(ws,m){const s=ws.s,p=ws.p,t=sada();if(!s?.trka||s.mod!=='lud'||t-p.fx<400)return;p.fx=t;if(m.v==='ajvar'&&Math.abs(m.x)<1e5&&Math.abs(m.y)<1e5)svima(s,{t:'f',v:'ajvar',id:p.id,x:+m.x,y:+m.y},p);else if(m.v==='munja')svima(s,{t:'f',v:'munja',id:p.id},p)},
   gotov(ws,m){const s=ws.s,p=ws.p;if(!s?.trka||!s.trka.red.includes(p.id)||p.gotov)return;const t=(sada()-s.trka.t0)/1000;
+    if(s.mod==='pol'){if(t<=0)return;const ost=[...s.ig.values()].filter(q=>q!==p&&q.ws&&!q.gotov&&s.trka.red.includes(q.id)).length;p.gotov={m:0,v:Math.max(.1,+t.toFixed(2)),b:0};svima(s,{t:'ispao',id:p.id,ime:p.ime,ko:m.ko|0,ost},p);stanje(s);return provjeri(s)} // vrijeme mjeri server
     if(s.mod==='trka'&&t*BRZO<10)return;p.gotov={m:Math.round(br(m.m,0,2e4)),v:s.mod==='trka'?br(m.v,Math.max(1,t-3),t+3):0,b:Math.round(br(m.b,0,1e6))};
     if(s.mod==='trka'&&!s.trka.prvi){s.trka.prvi=1;clearTimeout(s.trka.rok);s.trka.rok=setTimeout(()=>kraj(s),45000/BRZO);svima(s,{t:'cilj',id:p.id,ime:p.ime},p)}stanje(s);provjeri(s)},
   izadji(ws){if(ws.s)izbaci(ws.s,ws.p)}

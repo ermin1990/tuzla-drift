@@ -17,6 +17,8 @@ const veza=(origin='https://ok.test')=>new Promise((ok,no)=>{const w=new WebSock
   b.w.terminate();await a.n('soba',m=>m.ig.some(p=>!p.tu));const b2=await veza();b2.s({t:'udji',kod:ti.kod,kljuc:tb.kljuc});assert.equal((await b2.n('ti')).id,tb.id);
   a.s({t:'gotov',m:1500,b:10});b2.s({t:'gotov',m:2000,b:5});const k=await a.n('kraj');assert.deepEqual(k.r.map(x=>x.id),[tb.id,ti.id]);assert.deepEqual(k.r.map(x=>x.plus),[10,7]);
   a.s({t:'postavi',mod:'trka',staza:2,krug:2});await c.n('soba',m=>m.mod==='trka'&&m.staza===2);a.s({t:'kreni'});assert.equal((await c.n('start')).red.length,3);await cek(4500);c.s({t:'gotov',v:1,m:900});assert.equal((await a.n('cilj')).ime,'Haso');b2.s({t:'p',d:[1,2,0,4,0,1,0,700]});a.s({t:'p',d:[1,2,0,4,0,1,0,300]});const ks=await c.n('kraj',m=>m.mod==='trka');assert.deepEqual(ks.r.map(x=>x.ime),['Haso','Fata','bMujo/b'].map(n=>n));assert(ks.r[0].v>0&&ks.r[1].v===0);
+  a.s({t:'postavi',mod:'pol'});await c.n('soba',m=>m.mod==='pol'&&!m.trka);a.s({t:'kreni'});await c.n('start',m=>m.mod==='pol');await cek(3700);
+  b2.s({t:'gotov',m:0,v:999,ko:ti.id});const is=await a.n('ispao');assert.deepEqual([is.ime,is.ko,is.ost],['Fata',ti.id,2]);await cek(60);c.s({t:'gotov',m:0,v:1});const kp=await a.n('kraj',m=>m.mod==='pol');assert.deepEqual(kp.r.map(x=>x.ime),['bMujo/b','Haso','Fata']);assert(kp.r[0].v===0&&kp.r[2].v<99,'zadnji ostaje pobjeđuje, vrijeme mjeri server');
   a.s({t:'izadji'});const d=await c.n('soba',m=>m.ig.length===2);assert.notEqual(d.dom,ti.id);
   b2.w.close();c.w.close();await cek(1300);assert.equal((await(await fetch(`http://127.0.0.1:${P}/zdravo`)).json()).soba,0,'prazna soba se gasi');
   console.log('server: sve prošlo');srv.kill();process.exit(0)})().catch(e=>{console.error(e);srv.kill();process.exit(1)});

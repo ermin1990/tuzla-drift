@@ -12,11 +12,15 @@ Napravi sobu, pošalji kod i vozite zajedno. Radi na telefonu i računaru, bez i
 |---|---|---|
 | <img src="slike/telefon-1.webp" width="230" alt="Ludilo na telefonu"> | <img src="slike/album.webp" width="260" alt="Album sličica"> | <img src="slike/garaza.webp" width="260" alt="Garaža"> |
 
+![Poligon, zadnji ostaje](slike/poligon.webp)
+
 ![Noćna trka ulicom Maršala Tita](slike/noc.webp)
 
-- 10 levela na dvije mape: trke, ispadanje i dostava ćevapa
+- 10 levela na dvije mape: vožnja na vrijeme i dostava ćevapa, po širokim i praznim ulicama
+- **Protivnici i saobraćaj** su isključeni dok ih ne dodaš: 1, 3 ili 5 protivnika za trke i ispadanje
+- **Poligon**: zadnji ostaje. Udarci troše energiju, krug se sužava, a protivnika biraš sam/a ili igraš s ekipom
 - **Ludilo**: 75 sekundi bez drugih auta, s raketama, rampama, moćima i nagradama. Svaki dan je nova staza, ista za sve, a važi samo prvi pokušaj
-- **Zajedno**: do 8 igrača u sobi s kodom, Ludilo ili trka, bodovi kroz runde
+- **Zajedno**: do 8 igrača u sobi s kodom, Ludilo, trka ili poligon, bodovi kroz runde
 - **Album**: 18 sličica poznatih mjesta s kratkom pričom o svakom
 - slobodna vožnja sa skrivenim ćevapima i kozama, te duh tvog najboljeg kruga
 - obavezne kontrolne tačke, garaža, nadogradnje, kiša i noć
