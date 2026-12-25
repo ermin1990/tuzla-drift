@@ -37,7 +37,9 @@ Napravi sobu, pošalji kod i vozite zajedno. Radi na telefonu i računaru, bez i
 | P | pauza |
 | Z | zoom |
 
-Na telefonu su lijevo nitro, gas i kočnica, a desno džojstik za skretanje. Kamera prati auto pod 45°, a drugi pogledi i komande su u Opcijama.
+Na telefonu su lijevo nitro, gas i kočnica, a desno džojstik za skretanje. Kamera prati auto pod 45°, a drugi pogledi i komande su u Postavkama.
+
+Početni meni je odvojen od igre: Trke (mapa, pa level i postavke te trke), Ludilo, Poligon, Zajedno, Garaža, Album i Postavke. Strelice i Enter rade i u meniju, a Esc vraća nazad.
 
 ## Pokretanje lokalno
 
